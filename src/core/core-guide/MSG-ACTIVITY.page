@@ -1,0 +1,14 @@
+PAGE MSG-ACTIVITY
+TITLE Activity
+KIND screen
+SCREENS MSG-ACTIVITY
+SEE MSG-INBOX MSG-OUTBOX
+BEGIN_TEXT
+IN/OUT is everything received and sent, as it happens, with the time and
+the route. APP is the box's own log. EVENTS finds the history of the
+messages you search for.
+
+The top line counts, since the core started, messages received, messages
+marked done, duplicates and purges. It also shows the messages stored and
+the number of routing rules.
+END

@@ -1,0 +1,17 @@
+PAGE MSG-REPORTS
+TITLE Reports
+KIND screen
+SCREENS MSG-REPORTS
+SEE MSG-COMPOSE
+BEGIN_TEXT
+Pick the first and last day (UTC), then the report. A summary opens in
+Compose as a draft: check it, then send it like any message.
+
+1 opens the station log for the dates you picked.
+3 gives COMTRAFICSUM: a period summary, opened as a draft to send.
+
+COMTRAFSTAT lists outgoing traffic not yet delivered, with messages written
+to the outbox that still wait for the key (WRITTEN). It does not list
+messages with no frame ACK. COMTRAFICSUM counts as
+SENT only what went on the air: a written message not keyed yet is not sent.
+END

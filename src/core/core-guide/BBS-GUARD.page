@@ -1,0 +1,10 @@
+PAGE BBS-GUARD
+TITLE Guard list and aliases
+KIND screen
+SCREENS BBS-GUARD
+SEE BBS-SETUP BBS-ROUTES
+BEGIN_TEXT
+The guard list holds the calls and routing indicators this station
+delivers for: traffic to them is yours to deliver. The alias map turns a
+collective routing indicator into its member stations.
+END

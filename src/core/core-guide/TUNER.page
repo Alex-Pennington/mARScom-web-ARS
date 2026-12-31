@@ -1,0 +1,37 @@
+PAGE TUNER
+TITLE The antenna tuner
+KIND topic
+SCREENS TUNER
+SEE FORM-CHANNEL EMCON
+BEGIN_TEXT
+The LDG tuner has two antenna ports, 1 and 2. The station's channel table
+gives each channel a port to listen on (RX antenna) and a port to transmit
+on (TX antenna). A port the table leaves out is 1. The table can give one
+port for both, or a quiet antenna to listen on.
+
+The CHANNEL form and the CHANNELS screen show the ports. You cannot change
+them there. They show "not known" when the controller does not answer, has
+no table, or its table does not have the channel.
+
+The tuner never switches with RF on. On a channel change it moves to the
+channel's RX port and recalls that channel's tuner memory. Before each
+transmit, with RF off, it moves to the TX port; the radio keys only once
+the tuner says it is there. After the transmit, once the radio is unkeyed
+and the keying program has stopped, it moves back to the RX port. If it
+can't, the receiver may still be on the TX antenna: the log says so.
+
+A tune is a transmit. This screen cannot tune a real tuner: it refuses
+each tune. A tune is made only as an engineering step, on a steady carrier
+of 25 W or less into the dummy load. EMCON refuses a tune from this screen
+too.
+
+Keying is by CAT or the radio's PTT line only. VOX is never used.
+
+If the tuner does not answer, or is unplugged while its program runs, the
+box does not key the radio. The send says why. This is so with one port
+for both too.
+
+A station with no tuner fitted has no TUNER screen on the rail. Opened
+with l, it says "no tuner is fitted" and offers no keys. That is how the
+station is built, not a fault.
+END

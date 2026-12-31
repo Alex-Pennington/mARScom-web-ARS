@@ -1,0 +1,15 @@
+; EN_SHA256 12bdc685cf9a9e14ed8464f08cef0eed1e8933d023ea114f1380f2ab4357511a
+PAGE MSG-ACTIVITY
+TITLE Activity
+KIND screen
+SCREENS MSG-ACTIVITY
+SEE MSG-INBOX MSG-OUTBOX
+BEGIN_TEXT
+IN/OUT shows all traffic as the station receives or sends it. Each entry
+gives the time and route. APP shows the station log for the application.
+EVENTS shows the history of messages that match your search.
+
+The top line shows counts from the start of the core: messages received,
+messages marked done, duplicates and purges. It also shows the messages
+stored and the number of routing rules.
+END

@@ -1,0 +1,12 @@
+PAGE CISA-FOG
+TITLE CISA field operations guides
+KIND topic
+SCREENS CISA-FOG
+SEE GUIDE HELP
+BEGIN_TEXT
+Open the guide with F1. Press f or a to read a PDF on this station.
+The document opens in the guide.
+
+If you are in the Ask box, press Esc to leave the box. Press Left
+to change the topic. Then select the document.
+END
