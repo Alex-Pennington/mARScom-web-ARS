@@ -26,7 +26,7 @@ export interface KeysFor {
   actions: { key: string; label: string }[];
 }
 
-export const THEMES = ['amber', 'green', 'day'] as const;
+export const THEMES = ['slate', 'amber', 'green', 'day'] as const;
 export type Theme = (typeof THEMES)[number];
 
 /** Text size in percent, steps of 10 (spec section 1). */
@@ -112,7 +112,7 @@ export const initialFrame: FrameState = {
   screen: 'MAIN',
   stack: [],
   layer: 'operate',
-  theme: 'amber',
+  theme: 'slate',
   scale: 100,
   link: 'connecting',
   status: null,

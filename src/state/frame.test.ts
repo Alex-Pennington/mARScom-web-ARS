@@ -2,19 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { frameReducer, initialFrame, SCALE_MAX, SCALE_MIN } from './frame';
 
 describe('frameReducer', () => {
-  it('starts in the Operate layer, amber, 100 %', () => {
+  it('starts in the Operate layer, slate, 100 %', () => {
     expect(initialFrame.layer).toBe('operate');
-    expect(initialFrame.theme).toBe('amber');
+    expect(initialFrame.theme).toBe('slate');
     expect(initialFrame.scale).toBe(100);
   });
-  it('F12 cycles amber, green, day', () => {
+  it('F12 cycles slate, amber, green, day', () => {
     let s = initialFrame;
     const seen = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       s = frameReducer(s, { type: 'theme' });
       seen.push(s.theme);
     }
-    expect(seen).toEqual(['green', 'day', 'amber', 'green']);
+    expect(seen).toEqual(['amber', 'green', 'day', 'slate', 'amber']);
   });
   it('text size steps 10 % and stays in bounds; Ctrl+0 resets', () => {
     let s = frameReducer(initialFrame, { type: 'scale', by: 1 });

@@ -44,6 +44,7 @@ function kioskBuild(): Plugin {
     // The font's licence travels with the font (OFL-1.1, section 2).
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'OFL.txt', source: readFileSync(new URL('./src/assets/fonts/OFL.txt', import.meta.url)) });
+      this.emitFile({ type: 'asset', fileName: 'Barlow-OFL.txt', source: readFileSync(new URL('./src/assets/fonts/Barlow-OFL.txt', import.meta.url)) });
     },
   };
 }

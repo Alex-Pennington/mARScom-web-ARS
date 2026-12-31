@@ -1,4 +1,13 @@
-# mARScom Web
+# mARScom Web ARS
+
+The amateur radio edition of the [mARScom Web](https://github.com/Alex-Pennington/mARScom-web) operator screen. It is the same screen on the same contracts (core API, key tables, text tags and test ids), with a new default look, `slate`, in the style of the operator tutorials. The look is one entry in the sheet ([sheets/new/frame.json](sheets/new/frame.json), section `look`) and one block of [src/frame/frame.module.css](src/frame/frame.module.css). F12 still cycles to the amber, green and day themes, which are unchanged.
+
+| Start | New message | Received |
+| --- | --- | --- |
+| ![The Start screen in the slate look](docs/screenshots/start.png) | ![The New message screen in the slate look](docs/screenshots/new-message.png) | ![The Received screen in the slate look](docs/screenshots/received.png) |
+
+The screenshots show the test stub's sample stations at 1280x720.
+
 
 The browser kiosk is the operator interface. React renders the screens, TypeScript handles commands and the application host in [Apps](https://github.com/Alex-Pennington/mARScom-apps) serves the built site and loopback WebSocket. Web owns neither radio control nor the decision to transmit.
 

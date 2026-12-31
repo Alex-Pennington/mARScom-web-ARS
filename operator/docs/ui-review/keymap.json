@@ -922,7 +922,7 @@
    },
    {
     "fkey": "F12",
-    "help": "Next colour theme: amber, green, day.",
+    "help": "Next colour theme: slate, amber, green, day.",
     "label": "Theme",
     "loc": "apps/gale-web/src/screens.ts:163"
    }
@@ -996,7 +996,7 @@
    },
    {
     "fkey": "F12",
-    "help": "Next colour theme: amber, green, day.",
+    "help": "Next colour theme: slate, amber, green, day.",
     "label": "Theme",
     "loc": "apps/gale-web/src/screens.ts:163"
    }

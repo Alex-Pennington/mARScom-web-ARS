@@ -875,3 +875,338 @@ select.input option {
 
 /* A form value the station sets: shown under its label, never typed. */
 .stationValue { display: block; }
+
+/* The slate theme (the default): the look of the operator tutorials, as a redesign of the frame.
+   It is a look only. Its colours and fonts are the sheet's (look.slate); these rules draw the same
+   elements, with the same tags and keys, as cards, keycaps and a lit receiver panel. Nothing here
+   applies in the amber, green or day themes. No rule changes the case of a word: the audits and
+   the tests read each element's text as it is drawn. */
+:root[data-theme='slate'] .frame {
+  background: radial-gradient(ellipse at 52% 20%, color-mix(in srgb, var(--panel) 80%, var(--dim)), transparent 78%);
+}
+
+:root[data-theme='slate'] .title,
+:root[data-theme='slate'] .strip,
+:root[data-theme='slate'] .fkeys {
+  background: color-mix(in srgb, var(--bg) 78%, black);
+}
+
+:root[data-theme='slate'] .title {
+  padding: 0.4em 1.5ch;
+  gap: 1.2ch;
+}
+
+:root[data-theme='slate'] .screenNameLead,
+:root[data-theme='slate'] .h1,
+:root[data-theme='slate'] .confirmTitle,
+:root[data-theme='slate'] .panelTitle,
+:root[data-theme='slate'] .bigWord {
+  font-family: 'Barlow', var(--font);
+  letter-spacing: 0.01em;
+}
+
+:root[data-theme='slate'] .screenNameLead {
+  font-size: 1.3em;
+  line-height: 1.1;
+}
+
+:root[data-theme='slate'] .station {
+  color: var(--amber);
+  font-family: var(--mono);
+}
+
+:root[data-theme='slate'] .clock,
+:root[data-theme='slate'] .screenIdQuiet,
+:root[data-theme='slate'] .railKey,
+:root[data-theme='slate'] .action b,
+:root[data-theme='slate'] .fkey b,
+:root[data-theme='slate'] .panel b,
+:root[data-theme='slate'] .list,
+:root[data-theme='slate'] .signal,
+:root[data-theme='slate'] .preview {
+  font-family: var(--mono);
+}
+
+/* A key is a keycap: amber, dark letters, a darker lower edge, drawn with inset shadows so the cap
+   is no taller than its letter. */
+:root[data-theme='slate'] .action b,
+:root[data-theme='slate'] .fkey b,
+:root[data-theme='slate'] .railKey,
+:root[data-theme='slate'] .keyTable td:first-child b {
+  background: var(--amber);
+  color: var(--sel-fg);
+  border-radius: 4px;
+  padding: 0 0.5ch;
+  font-size: 0.85em;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 78%, black), inset 0 -2px color-mix(in srgb, var(--amber) 68%, black);
+}
+
+:root[data-theme='slate'] .action.actionOff b {
+  background: none;
+  color: var(--dim);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The rail is a card of destinations. */
+:root[data-theme='slate'] .rail {
+  flex-basis: 32ch;
+  margin: 0.5em 0 0.5em 1ch;
+  padding: 0.3em 0.6ch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+:root[data-theme='slate'] .railHead,
+:root[data-theme='slate'] .railFoot {
+  padding-left: 1ch;
+  padding-right: 1ch;
+  font-size: 0.8em;
+}
+
+:root[data-theme='slate'] .railHead {
+  font-family: var(--mono);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+:root[data-theme='slate'] .railItem {
+  align-items: baseline;
+  gap: 1.2ch;
+  padding: 0.2em 0.8ch;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+:root[data-theme='slate'] .railKey {
+  flex: 0 0 auto;
+  min-width: 4.4ch;
+  text-align: center;
+}
+
+:root[data-theme='slate'] .current,
+:root[data-theme='slate'] .selRow,
+:root[data-theme='slate'] .selRow.tNew,
+:root[data-theme='slate'] .selRow.tFailed,
+:root[data-theme='slate'] .selRow.tQsl,
+:root[data-theme='slate'] .selRow.tHeld {
+  background: color-mix(in srgb, var(--panel) 70%, var(--dim));
+  color: var(--bright);
+  box-shadow: inset 3px 0 var(--amber);
+}
+
+:root[data-theme='slate'] .layerBadge,
+:root[data-theme='slate'] .stateWord {
+  border-radius: 999px;
+  padding: 0.1em 1.4ch;
+  font-family: var(--mono);
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme='slate'] .stScanning {
+  border-color: var(--green);
+}
+
+:root[data-theme='slate'] .action,
+:root[data-theme='slate'] .fkey,
+:root[data-theme='slate'] .counter,
+:root[data-theme='slate'] .chip,
+:root[data-theme='slate'] .headKey,
+:root[data-theme='slate'] .btnNo,
+:root[data-theme='slate'] .btnYes,
+:root[data-theme='slate'] .filter,
+:root[data-theme='slate'] .preview {
+  border-radius: 6px;
+}
+
+:root[data-theme='slate'] .headKey {
+  padding: 0.1em 1ch;
+  border-color: color-mix(in srgb, var(--line) 60%, var(--dim));
+  color: var(--fg);
+}
+
+/* Panels are cards; the receiver strip is the lit monitor of the tutorials, its readings as tiles. */
+:root[data-theme='slate'] .panel {
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 12px;
+  padding: 0.5em 1.6ch;
+}
+
+:root[data-theme='slate'] .tight .panel {
+  margin: 0.2em 0;
+  padding: 0.18em 1.6ch;
+}
+
+:root[data-theme='slate'] .panelTitle {
+  color: var(--bright);
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+:root[data-theme='slate'] .panel > [aria-selected] {
+  padding: 0.12em 1ch;
+  margin: 0 -1ch;
+  border-radius: 6px;
+}
+
+:root[data-theme='slate'] .panel:has(> .failed) {
+  border-color: var(--amber);
+  box-shadow: inset 4px 0 var(--amber);
+}
+
+:root[data-theme='slate'] .panel > .failed {
+  font-family: 'Barlow', var(--font);
+  font-size: 1.15em;
+  line-height: 1.2;
+  color: var(--bright);
+}
+
+:root[data-theme='slate'] .screen {
+  padding: 0.3em 1.5ch;
+}
+
+:root[data-theme='slate'] .tight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 2ch;
+}
+
+:root[data-theme='slate'] .tight > * {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+:root[data-theme='slate'] .tight > .h1,
+:root[data-theme='slate'] .tight > .inline {
+  flex: 0 0 auto;
+  margin-right: 0;
+}
+
+:root[data-theme='slate'] .signal {
+  order: -1;
+  gap: 1ch;
+  padding: 0.25em 1ch;
+  margin: 0 0 0.2em;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 70%, var(--dim)), var(--panel) 75%);
+  border-color: color-mix(in srgb, var(--line) 65%, var(--dim));
+  border-radius: 12px;
+}
+
+:root[data-theme='slate'] .tight .signal {
+  margin-top: 0;
+}
+
+:root[data-theme='slate'] .signal > span {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: color-mix(in srgb, var(--bg) 78%, black);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.2em 1.2ch;
+  font-weight: 700;
+}
+
+:root[data-theme='slate'] .panes {
+  gap: 0 1.5ch;
+}
+
+:root[data-theme='slate'] .actions {
+  padding: 0.15em 1ch;
+  row-gap: 0;
+}
+
+:root[data-theme='slate'] .action {
+  padding: 0.05em 0.7ch;
+}
+
+:root[data-theme='slate'] .fkeys {
+  padding: 0.3em 1ch;
+  column-gap: 1.2ch;
+}
+
+:root[data-theme='slate'] .help {
+  padding-left: 1.6ch;
+}
+
+/* Forms: roomy fields, an amber ring on the one in use. */
+:root[data-theme='slate'] .screen:not(.tight) > .h1 {
+  font-size: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+:root[data-theme='slate'] .input,
+:root[data-theme='slate'] .textarea,
+:root[data-theme='slate'] .filter {
+  background: color-mix(in srgb, var(--bg) 78%, black);
+  border-color: color-mix(in srgb, var(--line) 60%, var(--dim));
+  border-radius: 7px;
+}
+
+:root[data-theme='slate'] .input,
+:root[data-theme='slate'] .textarea {
+  padding: 0.35em 1ch;
+}
+
+:root[data-theme='slate'] .input:focus,
+:root[data-theme='slate'] .textarea:focus,
+:root[data-theme='slate'] .filter:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+  border-color: var(--amber);
+}
+
+:root[data-theme='slate'] .fieldLabel {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding-top: 0.6em;
+}
+
+:root[data-theme='slate'] .shown {
+  border-radius: 8px;
+}
+
+/* The safe answer is the tutorials' primary button. */
+:root[data-theme='slate'] .btnNo {
+  border-color: color-mix(in srgb, var(--amber) 78%, black);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--amber) 55%, white), inset 0 -2px color-mix(in srgb, var(--amber) 68%, black);
+  font-family: 'Barlow', var(--font);
+  font-weight: 700;
+  padding: 0.1em 1.6ch;
+}
+
+:root[data-theme='slate'] .btnYes {
+  padding: 0.1em 1.6ch;
+}
+
+:root[data-theme='slate'] .confirm {
+  border-top-color: var(--amber);
+}
+
+:root[data-theme='slate'] .tab {
+  border-radius: 7px 7px 0 0;
+}
+
+:root[data-theme='slate'] .tabOn {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--sel-fg);
+}
+
+:root[data-theme='slate'] .list th {
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+}
+
+/* A filter chip is a button: without a background of its own the browser draws it light. */
+:root[data-theme='slate'] .chip {
+  background: none;
+}
+
+:root[data-theme='slate'] .chipOn {
+  border-color: var(--amber);
+}

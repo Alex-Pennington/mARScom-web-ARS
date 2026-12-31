@@ -38,9 +38,9 @@ const additions = {
 // The first start's call help says the rule of a new call (mARScom-apps#57); no other entry changed.
 test('only the eight off-bar references differ from the pinned working sheets', () => {
   for (const [dir, digest] of Object.entries({
-    'sheets/new': '16674a060e738c827be9480b145ef67ce10a152d15dae6e83d4ed7bd956c68b7',
+    'sheets/new': '33a1dabf6672df51f7451da0c0c5626e2428b2d22a82cdf6cf9abc65ca2b1f8e',
     'lang/en/new': 'c98ec231e6bcbc2aef57de2366faf8bc70432459dd499f2759d43c582a877d7f',
-    'lang/ste/new': '15e789345ba750e945df498a845335573c85a9e7a97ba256f19dc82eb0d72de4',
+    'lang/ste/new': 'd5ae83e9ef0b6f38c48dca21b03f3248f55662a8d329285cd321a680146b384e',
   })) {
     const hash = createHash('sha256');
     for (const source of files(dir)) {

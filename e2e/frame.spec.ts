@@ -72,13 +72,15 @@ test('keyboard: F-keys, the guide, themes and text size', async ({ page }) => {
   await expect(page.getByTestId('screen-id')).toHaveText('MAIN');
 
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  expect(await theme()).toBe('slate');
+  await page.keyboard.press('F12');
   expect(await theme()).toBe('amber');
   await page.keyboard.press('F12');
   expect(await theme()).toBe('green');
   await page.keyboard.press('F12');
   expect(await theme()).toBe('day');
   await page.keyboard.press('F12');
-  expect(await theme()).toBe('amber');
+  expect(await theme()).toBe('slate');
 
   const fontPx = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
   const base = await fontPx();
@@ -118,7 +120,7 @@ test('mouse: rail, F-key bar, status counters, hover help and right click', asyn
   await page.getByTestId('fkey-F10').click(); // W2: RESENDS is a real screen now; F10 is Start by mouse
   await expect(page.getByTestId('screen-id')).toHaveText('MAIN');
   await page.getByTestId('fkey-F12').click();
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('green');
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('amber');
 });
 
 test('CORE DOWN: red on the strip, screen greyed, back when the core returns', async ({ page }) => {
@@ -126,7 +128,7 @@ test('CORE DOWN: red on the strip, screen greyed, back when the core returns', a
   await page.keyboard.press('m');
   await page.evaluate(() => (window as unknown as { __galeStub: { setDown(d: boolean): void } }).__galeStub.setDown(true));
   await expectEntry(page.getByTestId('st-core'), 'strip.core-down');
-  await expect(page.getByTestId('st-core')).toHaveCSS('color', /rgb\(255, 74, 58\)/);
+  await expect(page.getByTestId('st-core')).toHaveCSS('color', /rgb\(255, 138, 117\)/); // the slate theme's --red
   await expect(page.getByTestId('station')).toHaveText('AAM491'); // last data kept
   // The counter can sit past the right edge at 1280 px; the band says it on screen, whole.
   const band = page.getByTestId('coredown-band');

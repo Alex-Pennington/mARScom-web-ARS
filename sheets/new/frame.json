@@ -96,7 +96,7 @@
         "label": "Find a message"
       },
       "theme": {
-        "help": "Next colour theme: amber, green, day.",
+        "help": "Next colour theme: slate, amber, green, day.",
         "key": "F12",
         "label": "Theme"
       }
@@ -314,6 +314,23 @@
       "--red": "#ff4a3a",
       "--sel-bg": "#33ff66",
       "--sel-fg": "#050a06"
+    },
+    "slate": {
+      "--amber": "#ffc252",
+      "--bg": "#101719",
+      "--bright": "#ffffff",
+      "--dim": "#a3b1b5",
+      "--fg": "#f6f5ed",
+      "--font": "'IBM Plex Sans', 'IBM Plex Mono', sans-serif",
+      "--green": "#77e797",
+      "--line": "#364044",
+      "--magenta": "#a832a8",
+      "--magenta-fg": "#ffffff",
+      "--mono": "'IBM Plex Mono', monospace",
+      "--panel": "#172124",
+      "--red": "#ff8a75",
+      "--sel-bg": "#ffc252",
+      "--sel-fg": "#152026"
     }
   }
 }

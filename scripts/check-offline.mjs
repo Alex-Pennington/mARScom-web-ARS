@@ -53,7 +53,11 @@ export const ALLOWED = new Set([
 export const STUB_MARKERS = ['AAM491', 'practice tone', 'gale-web stub capture_audio'];
 
 /** Keyed by the path relative to dist/, with '/' separators. */
-export const ALLOWED_IN_FILE = { 'OFL.txt': new Set(['http://scripts.sil.org/OFL']) };
+export const ALLOWED_IN_FILE = {
+  'OFL.txt': new Set(['http://scripts.sil.org/OFL']),
+  // Barlow's licence (the slate theme's headings) also names the font's own project page.
+  'Barlow-OFL.txt': new Set(['http://scripts.sil.org/OFL', 'https://github.com/jpt/barlow']),
+};
 
 export const CORE_WS = { protocol: 'ws:', hostname: '127.0.0.1', port: '4101' };
 

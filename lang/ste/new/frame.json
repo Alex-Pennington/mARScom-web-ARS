@@ -82,7 +82,7 @@
         "label": "Find a message"
       },
       "theme": {
-        "help": "Next colour theme: amber, green, day.",
+        "help": "Next colour theme: slate, amber, green, day.",
         "label": "Theme"
       }
     },

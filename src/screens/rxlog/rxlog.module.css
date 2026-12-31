@@ -6,6 +6,10 @@
   color: #ff8c00;
 }
 
+:root[data-theme='slate'] .heard {
+  color: #ff9d5c;
+}
+
 :root[data-theme='green'] .heard {
   color: #ff9a2e;
 }
@@ -106,4 +110,14 @@ table.radiosTable td:last-child {
   width: 100%;
   max-width: none;
   white-space: normal;
+}
+
+/* The slate theme: MAIN's receiver lines are a card (frame.module.css, "The slate theme"). */
+:root[data-theme='slate'] .strip {
+  border-radius: 10px;
+  padding: 0.3em 1.6ch;
+  margin-top: 0;
+  background: var(--panel);
+  font-family: var(--mono);
+  font-size: 0.9em;
 }

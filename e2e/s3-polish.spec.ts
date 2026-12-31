@@ -43,7 +43,7 @@ test('COMPOSE: the Service, Template and Urgency selects are readable in every t
   await openStub(page, '&services=mars,amateur');
   await page.keyboard.press('F2');
   await expect(page.getByTestId('screen-id')).toHaveText('MSG-COMPOSE');
-  for (const theme of ['amber', 'green', 'day']) {
+  for (const theme of ['slate', 'amber', 'green', 'day']) {
     await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
     for (const id of ['f-service', 'f-template', 'f-prec']) {
       const sel = page.getByTestId(id);
