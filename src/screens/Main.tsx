@@ -209,21 +209,22 @@ export function Main() {
     const can = sendable(station.list);
     const service = can.some((x) => x.service === c.service) ? c.service : can.length === 1 ? can[0].service : '';
     if (!service) return say(t('main-station.no-service', { to: c.address }), true);
-    // The channel: where the station was last heard, when the service may call there (BOOK l's pick rows). Else
-    // the controller's own choice by LQA where it advertises one; else the radio's channel as now (the pick's
-    // first row). The question names the channel the core holds, whichever it is.
+    // The channel (2G ALE's own method first; MIL-STD-188-141B A.5.4.5): the controller picks it by LQA where it
+    // advertises that (lqa_select). With no ranking for the station, or no such offer: where the station was
+    // last heard, when the service may call there (BOOK l's pick rows); else the radio's channel as now. The
+    // screen ranks nothing, and the question names the channel the core holds.
     const channel = await heardCallChannel(api, service, c.channel);
     setStationId(c.address);
-    setCallBox({ to: c.address, service, channel, lqa: !channel && aleSeen.lqaSelect === true, text: '' });
+    setCallBox({ to: c.address, service, channel, lqa: aleSeen.lqaSelect === true, text: '' });
   };
   const askCall = () => {
     if (!callBox) return;
     const spec = aleCallSpec({ name: callBox.to, kind: 'station', call: callBox.to, ri: '', ale: callBox.to, members: '', note: '', service: callBox.service },
-      (k) => serviceName(station, k), () => { setUnread(true); void ale.load().finally(() => setUnread(false)); }, callBox.channel, callBox.lqa ? { lqaSelect: true } : {}, callBox.text);
+      (k) => serviceName(station, k), () => { setUnread(true); void ale.load().finally(() => setUnread(false)); }, callBox.lqa ? '' : callBox.channel, callBox.lqa ? { lqaSelect: true } : {}, callBox.text);
     // A refusal leaves the box open, so the text typed is not lost.
     if (typeof spec === 'string') return say(spec, true);
     setCallBox(null);
-    ask(spec);
+    ask(callBox.lqa && callBox.channel && spec.ale ? { ...spec, ale: { ...spec.ale, unranked: callBox.channel } } : spec);
   };
   useActions(callBox ? [
     { ...sheetKey('main', 'call-ask', { changes: true }), run: askCall },
@@ -311,8 +312,8 @@ export function Main() {
         {callBox && (
           <div className={css.panel} data-testid="main-call-box">
             <div data-testid="main-call-box-title" className={css.panelTitle} {...tt('main-call-box.title', { to: callBox.to })} />
-            <div data-testid="main-call-box-where" {...(callBox.channel ? tt('main-call-box.where-heard', { service: serviceName(station, callBox.service), channel: callBox.channel })
-              : callBox.lqa ? tt('main-call-box.where-lqa', { service: serviceName(station, callBox.service) })
+            <div data-testid="main-call-box-where" {...(callBox.lqa ? (callBox.channel ? tt('main-call-box.where-lqa-heard', { service: serviceName(station, callBox.service), channel: callBox.channel }) : tt('main-call-box.where-lqa', { service: serviceName(station, callBox.service) }))
+              : callBox.channel ? tt('main-call-box.where-heard', { service: serviceName(station, callBox.service), channel: callBox.channel })
                 : tt('main-call-box.where-now', { service: serviceName(station, callBox.service) }))} />
             <label>
               <span data-testid="main-call-text-label" {...tt('main-call-box.text-label', { max: AMD_MAX })} />

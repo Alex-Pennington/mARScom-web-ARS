@@ -155,7 +155,16 @@ export interface ConfirmSpec {
    * the keyboard y ale_call_confirm places the call, an operator claim whose frames gale-key keys
    * under control local. Every other close sends ale_call_cancel. `done` runs after the act.
    */
-  ale?: Omit<AleCallPrepare, 'follow_on'> & { followOn?: FollowOnRole; done?: () => void };
+  ale?: Omit<AleCallPrepare, 'follow_on'> & {
+    followOn?: FollowOnRole; done?: () => void;
+    /**
+     * With lqa_select only (Start's Call): the channel to call on when the controller has no LQA ranking for
+     * the station (the summary's lqa_ranked is not true), in place of its configured send channel. The first
+     * prepare is cancelled and the call is prepared again on this channel, before any question is shown; if the
+     * core refuses the channel, the call is prepared on the send channel, as without it.
+     */
+    unranked?: string;
+  };
   /**
    * EMCON off (the core's docs/api.md, "emcon"; F11 and SETTINGS e): `emcon on=N` runs before the question and
    * changes nothing; what it says waits and sends by itself is shown. After the keyboard y the same call goes with
@@ -568,14 +577,26 @@ export class Confirmer {
       } else if (spec.ale) {
         // An ALE call: the core reads the controller's status and holds the y; the summary names the
         // address, the service and the channel the call goes on.
-        const { done: _done, followOn, ...rest } = spec.ale;
-        const request: AleCallPrepare = { ...rest, ...(followOn ? { follow_on: followOn } : {}) };
+        const { done: _done, followOn, unranked, ...rest } = spec.ale;
+        let request: AleCallPrepare = { ...rest, ...(followOn ? { follow_on: followOn } : {}) };
         const kind = aleKind(request.to);
         if (kind !== 'individual' && (followOn || request.lqa_poll || request.lqa_select)) {
           this.d.say(t('ale.options'), true);
           return;
         }
-        const p = await this.d.api.ale_call_prepare(request);
+        let p = await this.d.api.ale_call_prepare(request);
+        // No LQA ranking for the station: the channel named for that case, then the send channel. The screen
+        // ranks nothing; it asks the core again, and the question is shown only for the prepare that stands.
+        let heard = false;
+        if (unranked && request.lqa_select && p.ok && typeof p.prepare_id === 'string' && (p.confirm as Record<string, unknown> | undefined)?.lqa_ranked !== true) {
+          const { lqa_select: _select, ...plain } = request;
+          const first = p.prepare_id;
+          await this.keyCancel(first);
+          const q = await this.d.api.ale_call_prepare({ ...plain, channel: unranked });
+          heard = q.ok === true;
+          request = heard ? { ...plain, channel: unranked } : plain;
+          p = heard ? q : await this.d.api.ale_call_prepare(plain);
+        }
         if (!p.ok || typeof p.prepare_id !== 'string' || !p.prepare_id.startsWith(ALE_ID_PREFIX)) {
           if (p.ok && typeof p.prepare_id === 'string') this.keyCancel(p.prepare_id);
           this.d.say(t('confirm.refused', { refused, why: p.ok ? t('confirm.no-ale-dialog') : coreText(p.error ?? noReply()) }), true);
@@ -606,6 +627,7 @@ export class Confirmer {
         }
         prepareIds.push(p.prepare_id);
         keyLines.push(...aleLines(p));
+        if (unranked && !request.lqa_select) keyLines.push(t(heard ? 'ale.confirm-heard' : 'ale.confirm-not-heard'));
         preparedAt = Date.now();
       } else if (spec.emcon) {
         const p = await sentFor(training, () => this.d.api.emcon(false));
