@@ -3,7 +3,7 @@
 // burst with Enter and a failed burst arriving moves nothing. Every check reads text or layout; no
 // screenshot is taken (Alex, 2026-11-29). No frequency appears anywhere.
 import { expect, test, type Page } from '@playwright/test';
-import { expectFrame, openStub } from './helpers';
+import { expectFrame, openStub, stationStart } from './helpers';
 import { expectEntry, expectHolds, format, formatPattern, literal, pattern, words } from './sheet';
 
 const noDial = async (page: Page) => expect(await page.locator('body').innerText()).not.toMatch(/\b\d{3,5}\.\d{1,3}\b|[kM]Hz/i);
@@ -15,6 +15,7 @@ type Stub = { __galeStub: { core: { rx: { emit: (l: Record<string, unknown>) => 
 
 test('MAIN: the newest line for each receiver is on screen at 1280x720', async ({ page }) => {
   await openStub(page);
+  await stationStart(page); // the receivers' lines are on the station's own Start
   const rsp2 = page.getByTestId('main-rx-rsp2');
   const ft897 = page.getByTestId('main-rx-ft897d');
   await expect(rsp2).toContainText(new RegExp(`^RSP2 ${time} rsp2:scan:1 failed 110A 300L ${quality(3.1)} no decode`));
@@ -23,7 +24,7 @@ test('MAIN: the newest line for each receiver is on screen at 1280x720', async (
   await expect(ft897).toBeInViewport({ ratio: 1 });
   await expectFrame(page);
   await noDial(page);
-  await page.keyboard.press('F8');
+  // Already in the Station layer: the Operate layer's Start is the ham Start.
   await expect(page.getByTestId('action-y')).toBeVisible();
   await expectEntry(page.getByTestId('layer'), 'layer.station');
   await expect(rsp2).toBeInViewport({ ratio: 1 });

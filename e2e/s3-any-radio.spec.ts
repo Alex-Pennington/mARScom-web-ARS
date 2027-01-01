@@ -65,8 +65,8 @@ for (const [width, height] of [[1280, 720], [1920, 1080]]) {
 
 test('head profile: TUNER is off the rail, the strip has no scanner, clock, gale-key or tuner item, and none of it is red', async ({ page }) => {
   await openStub(page, '&profile=head');
-  await expect(page.getByTestId('st-health')).toBeVisible();
   await page.keyboard.press('F8');
+  await expect(page.getByTestId('st-health')).toBeVisible();
   await expect(page.getByTestId('rail-RADIO')).toBeVisible();
   await expect(page.getByTestId('rail-TUNER')).toHaveCount(0);
   for (const id of ['st-scanner', 'st-clock', 'st-gps', 'st-gale-key', 'st-tuner']) await expect(page.getByTestId(id)).toHaveCount(0);

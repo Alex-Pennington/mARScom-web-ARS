@@ -30,7 +30,7 @@ ACPs and MIL-STD-188-141B are from the library in `~/msc-handoff/standards/` on 
 
 | # | Key or typed | Screen (layer) | Read on screen | Standard |
 |---|---|---|---|---|
-| 1 | (no key)<br>power-on: the start screen; MAIN lists the newest received, one line each, with no key | MAIN (Operate) | main-received: "Received (4)" |  |
+| 1 | (no key)<br>power-on: the start screen; The ham Start lists the newest that came in, one line each, with no key | MAIN (Operate) | main-received: "Came in" |  |
 | 2 | `m` | MSG-INBOX (Operate) | inbox-row-0: "3 3290411 Routine (R) AAM493 AAM491 AAM493-7 New (NEW) · Unconfirmed" |  |
 | 3 | `ArrowDown`<br>nothing is selected until the member selects | MSG-INBOX (Operate) | inbox-row-0: "3 3290411 Routine (R) AAM493 AAM491 AAM493-7 New (NEW) · Unconfirmed" |  |
 | 4 | `Enter`<br>opening it marks it read | MSG-VIEW (Operate) | view-state: "Read (READ) · Unconfirmed"<br>view-pane: "SUBJ/NET CHECK-IN//"<br>view-pane: "GENTEXT/REMARKS/PRACTICE TEXT ONE//"<br>view-pane: "NNNN" | AM 6 Net Plan Annex I, Text Message Formats and Reports (SEP 2019) GENADMIN Message, Table 1 GENADMIN Schematic, p. I-3 (PDF 3): MSGID, SUBJ and GENTEXT, the sets the form fills and the view shows<br>ACP 127(G) paras 142-144, schematic diagram and PLAINDRESS format lines, p. 1-15 (PDF 25): the message as format lines (routing line, FM, TO, BT, text, BT, NNNN); lines 1, 2, 3, 11, 12, 13 and 16 mandatory; para 142b: "All format lines do not necessarily appear in every message."; Annex B: line 6 "Prosign FM; originator's designation", line 7 "Prosign TO", line 12 text<br>ACP 127(G) para 114, End-of-Message indicator, p. 1-4 (PDF 14): NNNN ends the message<br>AM 6 Net Plan Annex J, Message Procedures (FOUO, MAR 2016; locator only) J.1.3 The ACP Schematic, p. J-3 (PDF 4): the message as ACP format lines, as the view shows it<br>AM 6 Net Plan Annex J, Message Procedures (FOUO, MAR 2016; locator only) Table J-1, Contrast of ACP-125, ACP-126 and ACP-127 Schematic Diagrams, p. J-5 (PDF 6): the precedence and DTG the screens show |
@@ -44,7 +44,7 @@ ACPs and MIL-STD-188-141B are from the library in `~/msc-handoff/standards/` on 
 
 | # | Key or typed | Screen (layer) | Read on screen | Standard |
 |---|---|---|---|---|
-| 1 | (no key)<br>power-on: the start screen | MAIN (Operate) | screen-MAIN: "To send a message, press c or F2. Received: m. Waiting to send: o. Details: n." |  |
+| 1 | (no key)<br>power-on: the start screen | MAIN (Operate) | main-station: "Pick a station you can hear (Up, Down or a click). Then Call." |  |
 | 2 | `F2` | MSG-COMPOSE (Operate) |  |  |
 | 3 | typed "AAM492"<br>To | MSG-COMPOSE (Operate) |  |  |
 | 4 | `Tab` | MSG-COMPOSE (Operate) |  |  |
@@ -85,12 +85,12 @@ Notes:
 
 | # | Key or typed | Screen (layer) | Read on screen | Standard |
 |---|---|---|---|---|
-| 1 | (no key)<br>power-on: the start screen; status strip, from the station controller's ale_calls (parts.tsx st-link): the one place that answers "linked"; MAIN's Call panel, from ale_calls (main/link.ts callRows) | MAIN (Operate) | st-link: "no link"<br>main-last-call: "Last call: none"<br>main-call: "[ Call ] from the Station book: F8, x, b, then l"<br>main-incoming: "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)" | MIL-STD-188-141B Appendix A, A.5.5.3.4 Acknowledgment, p. 130 (PDF 135): both stations enter the linked state and alert the operator<br>MIL-STD-188-141B Appendix A, A.5.5.3.5 Link termination, p. 131 (PDF 136): the link ends and the station returns to the available state |
+| 1 | (no key)<br>power-on: the start screen; The ham Start's "This station right now" panel, from ale_calls (main/link.ts callRows); the strip's link word is on Station setup's Start | MAIN (Operate) | main-last-call: "Last call: none"<br>main-station: "Pick a station you can hear (Up, Down or a click). Then Call."<br>main-incoming: "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)" | MIL-STD-188-141B Appendix A, A.5.5.3.4 Acknowledgment, p. 130 (PDF 135): both stations enter the linked state and alert the operator<br>MIL-STD-188-141B Appendix A, A.5.5.3.5 Link termination, p. 131 (PDF 136): the link ends and the station returns to the available state |
 
 Notes:
 
-- Read with no key, on MAIN. One place answers: the status strip reads "no link" from ale_calls. The Call panel gives the last call ("Last call: none"), not the link. The stub's status.link names AAM492 linked, and the strip does not read it.
-- Seeing the link needs no link control. MAIN says where one is made: the Call panel points to the Station book, where l places a call and r ends it (main-call-stage), and the Incoming panel says Answer and Decline are not available, as the core has no command for them (inc-call.answer, and HELP's help-no-keying). So no step here is recorded "not available".
+- Read with no key, on the ham Start. "This station right now" gives the calls from ale_calls ("Last call: none" here). The status strip, which reads "no link" from ale_calls, is on Station setup's Start (F8). The stub's status.link names AAM492 linked, and neither reads it.
+- Seeing the link needs no link control. The ham Start says where one is made: pick a station you can hear, then Call (ham-station.hint); the Station book's l and r are in Station setup, and the Incoming panel says Answer and Decline are not available, as the core has no command for them (inc-call.answer, and HELP's help-no-keying). So no step here is recorded "not available".
 
 NOT DETERMINABLE:
 
@@ -120,7 +120,7 @@ NOT DETERMINABLE:
 
 | # | Key or typed | Screen (layer) | Read on screen | Standard |
 |---|---|---|---|---|
-| 1 | (no key)<br>power-on: the start screen; MAIN's Contacts panel lists stations heard, with the time each was last heard, with no key | MAIN (Operate) | main-contacts: "* AAM492 HH:MMZ 16.0/27 Net Control" |  |
+| 1 | (no key)<br>power-on: the start screen; The ham Start lists stations heard, with how long ago each was last heard, with no key | MAIN (Operate) | main-contacts: "14/30 PRAC-A N min ago 1" |  |
 | 2 | `F8`<br>HEARD is in the Station setup layer only | MAIN (Station setup) |  |  |
 | 3 | `w` | HEARD (Station setup) | heard-list-row: "* AAM492 Net Control HH:MMZ PRAC-A 2 2 1 16.0 dB 27" |  |
 

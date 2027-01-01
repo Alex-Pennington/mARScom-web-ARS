@@ -42,7 +42,7 @@ test('Ask from MAIN: the stub answers, Esc shows the named element outlined with
   expect(sent).toHaveLength(1);
   const snap = JSON.parse(sent[0].screen ?? '{}') as { id: string; lines: string[]; elements: { testid: string }[] };
   expect(snap.id).toBe('MAIN');
-  expect(snap.elements.some((e) => e.testid === 'main-title')).toBe(true);
+  expect(snap.elements.some((e) => e.testid === 'main-contacts-title')).toBe(true);
   expect(snap.elements.some((e) => e.testid.startsWith('guide-'))).toBe(false);
 
   // Esc from GUIDE: back on MAIN, the outline on the element the answer names.
@@ -50,9 +50,9 @@ test('Ask from MAIN: the stub answers, Esc shows the named element outlined with
   await expect(page.getByTestId('screen-id')).toHaveText('MAIN');
   const outline = page.getByTestId('help-outline-1');
   await expect(outline).toBeVisible();
-  await expect(outline).toHaveAttribute('data-target', 'main-title');
+  await expect(outline).toHaveAttribute('data-target', 'main-contacts-title');
   await expect(page.getByTestId('help-step-1')).toHaveText('1');
-  const target = await page.getByTestId('main-title').boundingBox();
+  const target = await page.getByTestId('main-contacts-title').boundingBox();
   const drawn = await outline.boundingBox();
   expect(target && drawn).toBeTruthy();
   expect(Math.abs(drawn!.x - (target!.x - 3))).toBeLessThan(2);
@@ -120,7 +120,7 @@ test('T11 Ask keeps the conversation: an unclear question gets numbered choices,
   await expect(page.getByTestId('guide-ask-marks')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('screen-id')).toHaveText('MAIN');
-  await expect(page.getByTestId('help-outline-1')).toHaveAttribute('data-target', 'main-title');
+  await expect(page.getByTestId('help-outline-1')).toHaveAttribute('data-target', 'main-contacts-title');
   await expect(page.getByTestId('help-step-1')).toHaveText('1');
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('help-marks')).toHaveCount(0);

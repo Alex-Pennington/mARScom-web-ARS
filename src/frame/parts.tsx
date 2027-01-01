@@ -10,7 +10,7 @@ import type { NextNet } from '../core/types';
 import css from './frame.module.css';
 import { radioState, stateWordText, stripParts, type StateWord } from './radio-state';
 import { keyingOf, coreText } from '../core/scanner';
-import { serviceStrip, stationServices } from '../core/services';
+import { sendable, serviceStrip, stationServices } from '../core/services';
 import { emconByRestart, emconOf } from '../core/emcon';
 import { keyingFit, notFitted, scannerFit, tunerFit } from './fit';
 import type { CoreReply } from '../core/types';
@@ -65,7 +65,12 @@ export function TitleBar() {
   }, []);
   const { dispatch, questionOpen } = useFrame();
   const def = screenDef(state.screen);
-  const station = state.status?.station;
+  // The ham Start's header is plain: the name, the states that matter for transmitting, the ham's own call and
+  // the clock. The call is the one of the service this station sends in, when it sends in one whose call is
+  // the operator's own (the table names an identity file) and that call is set.
+  const ham = hamStart(state);
+  const sends = sendable(stationServices(state.radio.services).list);
+  const station = (ham && sends.length === 1 && sends[0].identity && sends[0].addresses[0]) || state.status?.station;
   // gale-term's header (gale_term.py:1597-1612): the state word, then the keys that reach help.
   const rs = radioState(state.radio.scanner, state.radio.health);
   const stateHelp = t('state-word.help', { word: rs.word ? stateWordText(rs.word) : t('state-word.unread'), why: rs.why });
@@ -79,17 +84,18 @@ export function TitleBar() {
         <path d="m17 20-5 17m11-17 5 17M14 31h12l-9-7h6l-9 7M12 7a11 11 0 0 0 0 16M28 7a11 11 0 0 1 0 16M7 2a18 18 0 0 0 0 26M33 2a18 18 0 0 1 0 26" />
       </svg>
       <span className={css.brand} data-testid="brand" {...tt('brand')} />
-      {layoutOf('title-bar').map((n) => (n === 'screen-id' ? <span key={n} className={css.screenIdQuiet} data-testid="screen-id">{def.id}</span>
+      {/* The ham Start draws no screen code; the element stays, not shown, for what reads which screen is open. */}
+      {layoutOf('title-bar').map((n) => (n === 'screen-id' ? <span key={n} className={css.screenIdQuiet} data-testid="screen-id" hidden={ham}>{def.id}</span>
         // screen-name: the plain name, the label without its code in parentheses, drawn bright and bold (PLAN.md, Task 5.8, choice A).
         : <span key={n} data-testid="screen-label" className={css.screenNameLead}>{plainName(def.label)}</span>))}
-      <span className={css.layerBadge} data-testid="layer" {...tt(state.layer === 'operate' ? 'layer.operate' : 'layer.station')} />
+      <span className={css.layerBadge} data-testid="layer" hidden={ham} {...tt(state.layer === 'operate' ? 'layer.operate' : 'layer.station')} />
       <span className={css.spacer} />
       {!state.setup && rs.word && (
         <button type="button" className={`${css.stateWord} ${STATE_CLASS[rs.word]}`} data-testid="state-word" data-state={rs.word} title={rs.why}
           disabled={questionOpen} onClick={() => dispatch({ type: 'open', screen: 'DETAILS' })} {...stateHover} {...tt('state-word', { word: stateWordText(rs.word).toUpperCase() })} />
       )}
       {!state.setup && <TxIndicator testid="tx-indicator" />}
-      {!state.setup && (
+      {!state.setup && !ham && (
         <button type="button" className={css.headKey} data-testid="head-keys" disabled={questionOpen}
           onClick={() => dispatch({ type: 'keys', keysFor: { screen: state.screen === 'HELP' ? (state.keysFor?.screen ?? 'MAIN') : state.screen, actions: state.screen === 'HELP' ? (state.keysFor?.actions ?? []) : [] } })} {...keysHover} {...tt('head-keys')} />
       )}
@@ -147,7 +153,7 @@ export function KeyRail() {
   const operate = entries.filter((s) => s.layer !== 'station');
   const station = entries.filter((s) => s.layer === 'station');
   return (
-    <nav className={questionOpen ? `${css.rail} ${css.inert}` : css.rail} data-testid="rail" aria-label={t('rail.aria-label')} data-inert={questionOpen || undefined}>
+    <nav hidden={hamStart(state)} className={questionOpen ? `${css.rail} ${css.inert}` : css.rail} data-testid="rail" aria-label={t('rail.aria-label')} data-inert={questionOpen || undefined}>
       <div data-testid="rail-head-operate" className={css.railHead} {...tt('rail-head-operate')} />
       <ul>{operate.map((s) => <RailEntry key={s.id} id={s.id} />)}</ul>
       {station.length > 0 && (
@@ -184,7 +190,7 @@ export function ActionBar({ actions }: { actions: BarAction[] }) {
 
 export function HelpLine() {
   const { state } = useFrame();
-  const text = state.note?.text ?? state.hover ?? screenDef(state.screen).help;
+  const text = state.note?.text ?? state.hover ?? (hamStart(state) ? t('ham-start.help') : screenDef(state.screen).help);
   const error = state.note?.error ?? false;
   // A result's hover is the core's own text (the core's note after a send): data-detail-id="core".
   const detail = state.note?.detail;
@@ -351,7 +357,7 @@ export function StatusStrip() {
   const silent = emconOf(st) === true;
   const restarted = emconByRestart(st);
   return (
-    <div className={down ? `${css.strip} ${css.stale}` : css.strip} data-testid="status-strip">
+    <div hidden={hamStart(state)} className={down ? `${css.strip} ${css.stale}` : css.strip} data-testid="status-strip">
       {/* Waiting to go: queued, and written but not yet keyed by gale-key (written, 18d33ed). */}
       <Counter testid="st-queued" text={t('strip.waiting', { n: (st?.queued ?? 0) + (st?.written ?? 0) })} help={t('strip.waiting.help')} screen="MSG-OUTBOX" />
       <Counter testid="st-onair" text={st?.sending ? t('strip.on-air', { id: st.sending }) : t('strip.on-air-none')}
@@ -385,11 +391,18 @@ export function StatusStrip() {
   );
 }
 
+/** The function keys the ham Start draws: the guide, Station setup and radio silence. Every function key still works. */
+const HAM_FKEYS = (): string[] => [keysOf('fkeys').guide?.key, keysOf('fkeys')['layer-station']?.key, keysOf('fkeys').emcon?.key].filter((k): k is string => typeof k === 'string');
+
+/** The ham Start is on show: the Operate layer's Start, once the station is set up (screens/main/HamStart.tsx). */
+export const hamStart = (state: { screen: string; layer: string; setup?: unknown }): boolean => state.screen === 'MAIN' && state.layer === 'operate' && !state.setup;
+
 export function FKeyBar({ onFKey }: { onFKey: (fkey: string) => void }) {
   const { state } = useFrame();
+  const only = hamStart(state) ? HAM_FKEYS() : null;
   return (
     <div className={css.fkeys} data-testid="fkey-bar">
-      {fkeyBar(state.layer).map((k) => <FKeyButton key={k.fkey} fkey={k.fkey} label={k.label} onFKey={onFKey}
+      {fkeyBar(state.layer).filter((k) => !only || only.includes(k.fkey)).map((k) => <FKeyButton key={k.fkey} fkey={k.fkey} label={k.label} onFKey={onFKey}
         help={trainingOn(state) && k.fkey === keysOf('fkeys').emcon.key ? t('practice-help.f11') : k.help} />)}
     </div>
   );

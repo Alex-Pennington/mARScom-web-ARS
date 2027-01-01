@@ -67,11 +67,29 @@ export function aleLines(p: CoreReply): string[] {
   const lines = [say('ale.confirm-line', { channel: t(c.channel) || say('ale.unknown'), service: shownService(t(c.service)) || say('ale.unknown'), control: t(c.control) || say('ale.local') })];
   if (c.call === 'group' || c.call === 'allcall' || c.call === 'anycall') lines.push(say('ale.' + c.call));
   if (isFollowOnRole(c.follow_on)) lines.push(followOnWords(c.follow_on));
+  // The short text the core holds with the y (its summary's amd), not the text the screen asked for.
+  if (typeof c.amd === 'string' && c.amd) lines.push(say('ale.confirm-amd', { text: c.amd }));
   if (c.lqa_poll === true) lines.push(say('ale.confirm-poll'));
   if (c.lqa_select === true) lines.push(say(c.lqa_ranked === true ? 'ale.confirm-ranked' : 'ale.confirm-lqa-default'));
   const exp = typeof p.expires_s === 'number' ? p.expires_s : null;
   if (exp !== null) lines.push(say('ale.holds-for', { s: Math.round(exp) }));
   return lines;
+}
+
+/** The most characters a call's short text holds (the core's ale_call_prepare amd; MIL-STD-188-141B A.5.7.2.3). */
+export const AMD_MAX = 90;
+
+/**
+ * A call's short text as it is typed: upper case (the core takes no small letters), nothing else changed, so
+ * the box shows what will be asked.
+ */
+export function amdText(typed: string): string {
+  return typed.toUpperCase();
+}
+
+/** The core's rule for the text (api_ale.cpp prepare_reply): 1 to AMD_MAX characters from space through underscore. */
+export function amdOk(text: string): boolean {
+  return text.length >= 1 && text.length <= AMD_MAX && /^[ -_]+$/.test(text);
 }
 
 /** The y's act's reply in words: placed (calling, or waiting for the radio), or not and why. */

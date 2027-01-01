@@ -124,9 +124,11 @@ export type TunerCall = Extract<CoreCall, `tuner_${string}`>;
  * ale_call_prepare's request (the core's docs/api.md, "ale_call_prepare"). channel: the operator's pick
  * of one of the service's channels; left out, the controller's send channel. lqa_poll: an individual LQA
  * poll; lqa_select: the controller picks the channel by LQA. Each only when ale_calls.ale advertises it;
- * lqa_select and channel are not sent together.
+ * lqa_select and channel are not sent together. amd: the call's short text (an ALE text message, AMD),
+ * 1 to 90 characters from space through underscore; the core refuses it with follow_on or lqa_poll, holds
+ * it with the y and names it in the summary (core/ale.ts amdText has the same rule).
  */
-export type AleCallPrepare = { service: string; to: string; channel?: string; follow_on?: 'data' | 'voice'; lqa_poll?: boolean; lqa_select?: boolean };
+export type AleCallPrepare = { service: string; to: string; channel?: string; follow_on?: 'data' | 'voice'; lqa_poll?: boolean; lqa_select?: boolean; amd?: string };
 
 /** docs/ldg-tuner.md 5.6: a client waits at least 30 s; gale-term waits 35. */
 export const TUNER_TIMEOUT_MS = 35_000;

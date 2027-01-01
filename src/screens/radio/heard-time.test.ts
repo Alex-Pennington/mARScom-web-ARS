@@ -15,7 +15,7 @@ describe('last heard', () => {
   });
 
   it('MAIN Contacts: the hover adds the age', () => {
-    const c = { address: 'AAM493', favourite: false, name: '', last: now - 900, score: null, sinad: 14.1 };
+    const c = { address: 'AAM493', favourite: false, name: '', last: now - 900, service: '', channel: '', heard24: null, score: null, sinad: 14.1 };
     expect(contactTitle(c, now)).toMatch(/; 15 min ago$/);
     expect(contactTitle({ ...c, last: null }, now)).not.toContain(';');
   });

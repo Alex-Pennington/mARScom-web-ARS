@@ -448,7 +448,7 @@ describe('the 15 s trim', () => {
     const core = new StubCore();
     core.radio.worked = new Set(['mars', 'amateur']);
     core.radio.dwellS = 3;
-    render(<App transport={new StubTransport(core, 0)} />);
+    render(<App transport={new StubTransport(core, 0)} initial={{ layer: 'station' }} />);
     await waitFor(() => expect(screen.getByTestId('main-trim').textContent).toBe(sheetT('radio.trim.line.offer', { cycle: 21, names: 'ARS' })));
     expect(screen.queryByTestId('confirm')).toBeNull();
     fireEvent.keyDown(window, { key: 't', altKey: true });

@@ -33,14 +33,18 @@ import { inLayer, SCREENS } from '../screens';
 import { radioState } from '../frame/radio-state';
 import { usePolled, clockText, agoText } from './radio/common';
 import { decodeSource, liveMark, NO_HEADER } from './check';
-import { contactRows, contactText, contactTitle, incomingPanel, logLineText, receivedRows, signalParts, type PanelRow } from './main/panels';
+import { contactRows, contactText, contactTitle, incomingPanel, logLineText, receivedRows, signalParts, type ContactRow, type PanelRow } from './main/panels';
 import css from '../frame/frame.module.css';
 import own from './rxlog/rxlog.module.css';
 import { availability, emptyWhy, lineText, listWhy, newestFirst, rxRows } from './rxlog/rx';
 import { newestOfSlot, noDecoder, stripSlots, useReceiverStrip } from './main/strip';
 import { toneClass } from './rxlog/RxLog';
 import { CallPrompt } from './settings/Identity';
-import { serviceName, worked } from '../core/services';
+import { sendable, serviceName, worked } from '../core/services';
+import { AMD_MAX, amdOk, amdText, liveCall } from '../core/ale';
+import { aleCallSpec, heardCallChannel } from './settings/Book';
+import { HamStart } from './main/HamStart';
+import { emconByRestart, emconOf } from '../core/emcon';
 import { heardSlots, popupCheck, popupLines } from './decode';
 import { whenText } from './msg/rows';
 import { askTrim, trimLine } from './radio/trim';
@@ -124,7 +128,7 @@ export function CallPanel({ link = [] }: { link?: LinkRow[] }) {
 }
 
 export function Main() {
-  const { api, ask, state, dispatch } = useFrame();
+  const { api, ask, say, state, dispatch } = useFrame();
   const entries = SCREENS.filter((s) => s.key && inLayer(s, state.layer));
   const actions: Action[] = entries.map((s) => ({
     key: s.key!,
@@ -184,7 +188,70 @@ export function Main() {
   const pickedRow = recv.find((r) => r.id === pickId);
   const popupRow = recv.find((r) => r.id === popupId && r.source === decodeSource());
   // With the details open Esc closes them and Enter opens the decode in MSG-VIEW; nothing else takes keys.
-  useActions(popupRow ? [
+  // Stations you can hear: the picked one (by address), and the Call box with its optional short text (AMD).
+  // Call asks BOOK l's own question (settings/Book.tsx aleCallSpec, then the Confirmer): the button and Enter
+  // only open it, and only the keyboard y places the call.
+  // The ham Start (the Operate layer) lists only stations heard: a favourite not heard yet is not one "you can hear".
+  // The station's own Start keeps it, last with -, as gale-term does.
+  const contacts = contactRows(hd).filter((c) => state.layer !== 'operate' || c.last !== null);
+  const [stationId, setStationId] = useState<string | null>(null);
+  const [callBox, setCallBox] = useState<{ to: string; service: string; channel: string; lqa: boolean; text: string } | null>(null);
+  // After a y, no second call is asked before ale_calls has been read again.
+  const [unread, setUnread] = useState(false);
+  const picked = contacts.find((c) => c.address === stationId);
+  const moveStation = (by: number) => {
+    if (!contacts.length) return;
+    const at = contacts.findIndex((c) => c.address === stationId);
+    setStationId(contacts[at < 0 ? (by > 0 ? 0 : contacts.length - 1) : Math.min(contacts.length - 1, Math.max(0, at + by))].address);
+  };
+  const openCall = async (c: ContactRow | undefined = picked) => {
+    if (!c) return say(t('main-station.pick-first'), true);
+    if (unread) return say(t('main-station.wait-read'), true);
+    const up = liveCall(aleSeen);
+    if (up) return say(t('main-station.call-up', { to: up.to }), true);
+    // The service: the one it was heard in when this station sends in it, else the one service this station sends in.
+    const can = sendable(station.list);
+    const service = can.some((x) => x.service === c.service) ? c.service : can.length === 1 ? can[0].service : '';
+    if (!service) return say(t('main-station.no-service', { to: c.address }), true);
+    // The channel (2G ALE's own method first; MIL-STD-188-141B A.5.4.5): the controller picks it by LQA where it
+    // advertises that (lqa_select). With no ranking for the station, or no such offer: where the station was
+    // last heard, when the service may call there (BOOK l's pick rows); else the radio's channel as now. The
+    // screen ranks nothing, and the question names the channel the core holds.
+    const channel = await heardCallChannel(api, service, c.channel);
+    setStationId(c.address);
+    setCallBox({ to: c.address, service, channel, lqa: aleSeen.lqaSelect === true, text: '' });
+  };
+  const askCall = () => {
+    if (!callBox) return;
+    // A text of spaces only is no text, and it is not a call with no text either: the operator typed something.
+    // It is refused here, before anything is prepared, and the box stays open.
+    if (callBox.text !== '' && callBox.text.trim() === '') return say(t('main-call-box.spaces-only'), true);
+    // The question's own line names no channel as the operator's pick: Start picks none. The core's summary names
+    // the channel, and a call where the station was last heard says so.
+    const spec = aleCallSpec({ name: callBox.to, kind: 'station', call: callBox.to, ri: '', ale: callBox.to, members: '', note: '', service: callBox.service },
+      (k) => serviceName(station, k), () => { setUnread(true); void ale.load().finally(() => setUnread(false)); }, '', callBox.lqa ? { lqaSelect: true } : {}, callBox.text);
+    // A refusal leaves the box open, so the text typed is not lost.
+    if (typeof spec === 'string' || !spec.ale) return say(typeof spec === 'string' ? spec : t('book-ale-call.refused-why', { why: '' }), true);
+    setCallBox(null);
+    if (!callBox.channel) return ask(spec);
+    ask(callBox.lqa ? { ...spec, ale: { ...spec.ale, unranked: callBox.channel } }
+      : { ...spec, lines: [...(typeof spec.lines === 'function' ? [] : spec.lines), t('ale.confirm-heard-only')], ale: { ...spec.ale, channel: callBox.channel } });
+  };
+  // The ham Start is the Operate layer's Start (main/HamStart.tsx); Station setup's Start is the station's own.
+  const ham = state.layer === 'operate';
+  useActions(callBox ? [
+    { ...sheetKey('main', 'call-ask', { changes: true }), run: askCall },
+    { ...sheetKey('main', 'call-close'), closesBox: true, run: () => setCallBox(null) },
+  ] : ham ? [
+    { ...sheetKey('main', 'ham-down'), run: () => moveStation(1) },
+    { ...sheetKey('main', 'ham-up'), bar: false, run: () => moveStation(-1) },
+    { ...sheetKey('main', 'ham-call', { changes: true }), run: () => void openCall() },
+    // The screens' own keys still open them from here; the ham Start draws none of them.
+    ...actions.map((a) => ({ ...a, bar: false })),
+    { ...sheetKey('main', 'station-down'), bar: false, run: () => moveStation(1) },
+    { ...sheetKey('main', 'station-up'), bar: false, run: () => moveStation(-1) },
+    { ...sheetKey('main', 'station-call', { changes: true }), bar: false, run: () => void openCall() },
+  ] : popupRow ? [
     { ...sheetKey('main', 'decode-close'), closesBox: true, run: () => setPopupId(null) },
     { ...sheetKey('main', 'decode-view'), run: () => dispatch({ type: 'open', screen: 'MSG-VIEW', msg: popupRow.id }) },
   ] : [
@@ -192,8 +259,10 @@ export function Main() {
     { ...sheetKey('main', 'received-down'), bar: false, run: () => movePick(1) },
     { ...sheetKey('main', 'received-up'), bar: false, run: () => movePick(-1) },
     { ...sheetKey('main', 'received-open'), bar: false, run: () => { if (pickedRow) openRow(pickedRow); } },
+    { ...sheetKey('main', 'station-down'), run: () => moveStation(1) },
+    { ...sheetKey('main', 'station-up'), bar: false, run: () => moveStation(-1) },
+    { ...sheetKey('main', 'station-call', { changes: true }), run: () => void openCall() },
   ]);
-  const contacts = contactRows(hd);
   const sig = signalParts(state.radio.scanner, fd, state.radio.health);
   // A failed read keeps the last line; a core without rx_log says why.
   const rxAvail = availability(rx.last?.ok ? rx.last : rx.log ?? rx.last, 'rx_log');
@@ -250,15 +319,57 @@ export function Main() {
         <div data-testid="main-contacts-title" className={css.panelTitle}>{t('main-contacts-title')}{hd?.source ? t('main-contacts-title.source', { source: String(hd.source) }) : ''}{contacts.length > 0 && t('main-contacts-title.sinad')}</div>
         {contacts.length === 0 && <div data-testid="main-contacts-none" className={css.dim} {...(hd ? tt('main-contacts-none') : tt('main-contacts-none.reading'))} />}
         {contacts.map((c) => (
-          <div key={c.address} data-testid="contact" title={contactTitle(c, now)}>
+          <div key={c.address} data-testid="contact" data-id={c.address} title={contactTitle(c, now)} data-selected={c.address === stationId ? 'true' : 'false'} aria-selected={c.address === stationId}
+            className={c.address === stationId ? css.selRow : undefined} onClick={() => setStationId(c.address)} onDoubleClick={() => void openCall(c)}>
             {c.favourite ? t('main-contact.star') : t('main-contact.no-star')}<b>{c.address.slice(0, 12)}</b> {contactText(c, now)}{c.name ? t('main-contact.name', { name: c.name }) : ''}
           </div>
         ))}
+        {contacts.length > 0 && !callBox && (
+          <div data-testid="main-station">
+            {picked
+              ? <><b data-testid="main-station-picked">{picked.address}</b>{' '}<button type="button" data-testid="main-station-call" className={css.chip} onClick={() => void openCall()}>{sheetKey('main', 'station-call').label}</button>{' '}<span data-testid="main-station-call-hint" className={css.dim} {...tt('main-station.call-hint', { max: AMD_MAX })} /></>
+              : <span data-testid="main-station-hint" className={css.dim} {...tt('main-station.hint')} />}
+          </div>
+        )}
+        {callBox && (
+          <div className={css.panel} data-testid="main-call-box">
+            <div data-testid="main-call-box-title" className={css.panelTitle} {...tt('main-call-box.title', { to: callBox.to })} />
+            <div data-testid="main-call-box-where" {...(callBox.lqa ? (callBox.channel ? tt('main-call-box.where-lqa-heard', { service: serviceName(station, callBox.service), channel: callBox.channel }) : tt('main-call-box.where-lqa', { service: serviceName(station, callBox.service) }))
+              : callBox.channel ? tt('main-call-box.where-heard', { service: serviceName(station, callBox.service), channel: callBox.channel })
+                : tt('main-call-box.where-now', { service: serviceName(station, callBox.service) }))} />
+            <label>
+              <span data-testid="main-call-text-label" {...tt('main-call-box.text-label', { max: AMD_MAX })} />
+              <input autoFocus data-testid="main-call-text" className={css.input} style={{ width: '100%' }} value={callBox.text} spellCheck={false} autoComplete="off"
+                onChange={(e) => setCallBox({ ...callBox, text: amdText(e.target.value) })} onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    askCall();
+                  }
+                }} />
+            </label>
+            <div data-testid="main-call-text-count" className={callBox.text.trim() && !amdOk(callBox.text.trim()) ? css.errorText : css.dim} {...tt('book-ale-text.count', { n: callBox.text.trim().length, max: AMD_MAX })} />
+            <div data-testid="main-call-box-buttons">
+              <button type="button" data-testid="main-call-ask" className={css.chip} onClick={askCall}>{sheetKey('main', 'call-ask').label}</button>{' '}
+              <button type="button" data-testid="main-call-close" className={css.chip} onClick={() => setCallBox(null)}>{sheetKey('main', 'call-close').label}</button>
+            </div>
+          </div>
+        )}
       </div>
     ),
     call: <CallPanel link={link} />,
   };
 
+  if (ham) {
+    return (
+      <HamStart stale={state.link !== 'up'} now={now} contacts={contacts} read={hd !== null && hd !== undefined} pickedId={stationId} onPick={setStationId}
+        onCall={(c) => void openCall(c)} callBox={callBox} onText={(text) => callBox && setCallBox({ ...callBox, text })} onAsk={askCall} onClose={() => setCallBox(null)}
+        callLabel={sheetKey('main', 'ham-call').label} askLabel={sheetKey('main', 'call-ask').label} closeLabel={sheetKey('main', 'call-close').label}
+        serviceName={(k) => serviceName(station, k)} silent={emconOf(state.status) === true} restarted={emconByRestart(state.status)}
+        incoming={rs.word === 'Incoming' ? panel.rows : null} link={link} received={recv}
+        onOpenReceived={(r) => dispatch({ type: 'open', screen: 'MSG-VIEW', msg: r.id })} services={station.known ? worked(station).map((x) => x.name).join(', ') : null} prompt={<CallPrompt focusFirst />} />
+    );
+  }
   return (
     <section className={`${css.screen} ${css.tight}${state.link === 'up' ? '' : ` ${css.stale}`}`} data-testid="screen-MAIN">
       <h1 data-testid="main-title" className={css.h1} {...tt(state.layer === 'operate' ? 'main-title.operate' : 'main-title.station')} />

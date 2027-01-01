@@ -64,6 +64,11 @@
         "label": "Close",
         "show": "Esc"
       },
+      "pick-text": {
+        "help": "Type a short text to go with the call (an ALE text message, AMD), up to 90 characters. Enter returns to channel selection.",
+        "key": "m",
+        "label": "Short text"
+      },
       "pick-to": {
         "help": "Type an ALE address, a comma-separated group, AllCall or AnyCall. Enter returns to channel selection.",
         "key": "t",

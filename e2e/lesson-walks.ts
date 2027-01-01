@@ -133,7 +133,7 @@ export async function ask(w: TaskWalk) {
 
 export async function readMessage(w: TaskWalk) {
   await w.begin();
-  await w.read('main-received', new RegExp(literal(words('main-received-title')) + pattern('main-received-title.count', { n: /\d+/ }).source), { note: 'MAIN lists the newest received, one line each, with no key' });
+  await w.read('main-received', words('ham-came.title'), { note: 'The ham Start lists the newest that came in, one line each, with no key' });
   await w.act('screens', 'MSG-INBOX', { id: 'inbox' });
   await w.read('inbox-row-0', words('in-state', { word: words('in-state-NEW'), state: 'NEW' }));
   await w.act('msg-list', 'down', { id: 'select-message', note: 'nothing is selected until the member selects' });
@@ -162,9 +162,8 @@ async function draft(w: TaskWalk) {
 
 export async function sendMessage(w: TaskWalk) {
   await w.begin();
-  // MAIN's hint, as the sheet joins it: its first sentence says how to send.
-  const hint = ['send', 'compose-key', 'or', 'compose-fkey', 'received'].map((k) => words(`main-hint-operate.${k}`)).join('');
-  await w.read('screen-MAIN', firstSentence(hint));
+  // The ham Start says what it is for (pick a station, then Call); the message screen's letter (c) is not drawn on it.
+  await w.read('main-station', firstSentence(words('ham-station.hint')));
 
   await draft(w);
   // The service, shown, never asked: the only one the station works (the service name is the core's). The screen
@@ -207,14 +206,13 @@ export async function link(w: TaskWalk) {
   await w.begin();
   // MAIN B (PLAN.md Phase 7): the link is on the strip only, read from the station controller's ale_calls
   // (Task 3.1: status.link and ale_calls disagree; the UI shows ale_calls). The Call panel shows the last call.
-  await w.entry('st-link', 'strip.no-link');
-  await w.read('st-link', words('strip.no-link'), { note: 'status strip, from the station controller\'s ale_calls (parts.tsx st-link): the one place that answers "linked"', standards: [STD.s141bAck, STD.s141bEnd] });
-  await w.read('main-last-call', words('main-last-call.none'), { note: 'MAIN\'s Call panel, from ale_calls (main/link.ts callRows)' });
-  await w.read('main-call', words('main-call-stage'));
+  // The ham Start draws no strip: "This station right now" gives the calls, from the same ale_calls.
+  await w.read('main-last-call', words('main-last-call.none'), { note: 'The ham Start\'s "This station right now" panel, from ale_calls (main/link.ts callRows); the strip\'s link word is on Station setup\'s Start', standards: [STD.s141bAck, STD.s141bEnd] });
+  await w.read('main-station', words('ham-station.hint'));
   await w.read('main-incoming', spaced(upTo(words('inc-call.answer'), ' (')));
   await w.end();
-  w.note('Read with no key, on MAIN. One place answers: the status strip reads "no link" from ale_calls. The Call panel gives the last call ("Last call: none"), not the link. The stub\'s status.link names AAM492 linked, and the strip does not read it.');
-  w.note('Seeing the link needs no link control. MAIN says where one is made: the Call panel points to the Station book, where l places a call and r ends it (main-call-stage), and the Incoming panel says Answer and Decline are not available, as the core has no command for them (inc-call.answer, and HELP\'s help-no-keying). So no step here is recorded "not available".');
+  w.note('Read with no key, on the ham Start. "This station right now" gives the calls from ale_calls ("Last call: none" here). The status strip, which reads "no link" from ale_calls, is on Station setup\'s Start (F8). The stub\'s status.link names AAM492 linked, and neither reads it.');
+  w.note('Seeing the link needs no link control. The ham Start says where one is made: pick a station you can hear, then Call (ham-station.hint); the Station book\'s l and r are in Station setup, and the Incoming panel says Answer and Decline are not available, as the core has no command for them (inc-call.answer, and HELP\'s help-no-keying). So no step here is recorded "not available".');
   w.notDeterminable('Whether status.link and ale_calls disagree on a real core with a scanner running: T1 has no scanner (Task 3.1). The strip shows the station controller\'s view either way.');
 }
 
@@ -245,7 +243,8 @@ export async function heard(w: TaskWalk) {
   await w.begin();
   // Last heard as a time (Task 1.12): HH:MMZ today, DD HH:MMZ before; the age is the hover text.
   const today = formatPattern('radio-heard-today', { hh: /\d{2}/, mm: /\d{2}/ });
-  await w.read('main-contacts', today, { note: 'MAIN\'s Contacts panel lists stations heard, with the time each was last heard, with no key' });
+  // The ham Start gives the age ("15 min ago"); the time of day is on HEARD.
+  await w.read('main-contacts', formatPattern('radio-ago-min', { n: /\d+/ }), { note: 'The ham Start lists stations heard, with how long ago each was last heard, with no key' });
   await w.act('fkeys', 'layer-station', { id: 'station-setup', note: 'HEARD is in the Station setup layer only' });
   await w.act('screens', 'HEARD', { id: 'heard' });
   await w.read('heard-list', today, { row: true });

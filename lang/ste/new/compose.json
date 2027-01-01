@@ -95,6 +95,14 @@
       }
     },
     "main": {
+      "call-ask": {
+        "help": "The core asks one question that names the station, the service, the channel and the text. Press y. This keys the radio.",
+        "label": "Ask to call"
+      },
+      "call-close": {
+        "help": "Close the box. The core asks nothing.",
+        "label": "Close"
+      },
       "decode-close": {
         "help": "Close the decode's details.",
         "label": "Close"
@@ -107,6 +115,18 @@
         "help": "The guide page for this screen.",
         "label": "Guide"
       },
+      "ham-call": {
+        "help": "Call the picked station by 2G ALE. You can add a short text. A box opens for the text. The station sends nothing until you answer the question with the y key.",
+        "label": "Call"
+      },
+      "ham-down": {
+        "help": "Pick the next station you can hear.",
+        "label": "Pick a station"
+      },
+      "ham-up": {
+        "help": "Pick the station before it.",
+        "label": "Previous station"
+      },
       "received-down": {
         "help": "Pick the next row of the Received panel.",
         "label": "Pick a Received row"
@@ -118,6 +138,18 @@
       "received-up": {
         "help": "Pick the previous row of the Received panel.",
         "label": "Previous Received row"
+      },
+      "station-call": {
+        "help": "Call the picked station by 2G ALE. You can add a short text. A box opens for the text. The station sends nothing until you answer the question with the y key.",
+        "label": "Call"
+      },
+      "station-down": {
+        "help": "Pick the next station you can hear.",
+        "label": "Pick a station"
+      },
+      "station-up": {
+        "help": "Pick the station before it.",
+        "label": "Previous station"
       },
       "trim-off": {
         "label": "Trim off"
@@ -374,6 +406,32 @@
     "f-transport-arq": "Need 5066 ARQ",
     "f-transport-auto": "Automatic (ARQ if linked)",
     "f-transport-non-arq": "Non-ARQ",
+    "ham-came.kind-amd": "TEXT IN A CALL",
+    "ham-came.kind-decode": "HEARD",
+    "ham-came.kind-msg": "MESSAGE",
+    "ham-came.none": "Nothing has come in yet.",
+    "ham-came.title": "Came in",
+    "ham-now.setup": "The menu of the station, the lines of the radio and the readings are in Station setup (F8).",
+    "ham-now.silence-off": "Radio silence is off: a call can be sent after your y.",
+    "ham-now.silence-on": "Radio silence is ON: nothing is sent.",
+    "ham-now.title": "This station right now",
+    "ham-now.tx": "Transmitter:",
+    "ham-silence": "Radio silence is ON (EMCON). This station sends nothing. F11 turns it off.",
+    "ham-silence.restart": "Radio silence is ON (EMCON). It comes on at each start. This station sends nothing. F11 turns it off.",
+    "ham-station.heard": "{name}Heard {ago}, {signal}.",
+    "ham-station.heard-on": "{name}Heard {ago} on {channel}, {signal}.",
+    "ham-station.hint": "Pick a station that you can hear (Up, Down or a click). Then press Call.",
+    "ham-station.name": "{name}. ",
+    "ham-station.straight": "Straight to this station. No network to set up.",
+    "ham-stations.count": "{n}",
+    "ham-stations.head-call": "Call sign",
+    "ham-stations.head-channel": "Channel",
+    "ham-stations.head-count": "Heard in 24 h",
+    "ham-stations.head-last": "Last heard",
+    "ham-stations.head-signal": "Signal",
+    "ham-stations.not-heard": "not heard yet",
+    "ham-stations.note": "The station keeps this list while it scans. You do not have to be here.",
+    "ham-stations.signal": "{sinad}/30",
     "inc-call": "INCOMING CALL  {caller} -> {to}",
     "inc-call.answer": "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)",
     "inc-call.this-station": "this station",
@@ -401,7 +459,14 @@
     "main-ale-up.since": " since {time}",
     "main-ale-where": "on {channel} ({service})",
     "main-ale-why": ": {why}",
-    "main-call-stage": "from the Station book: F8, x, b, then l",
+    "main-call-box.spaces-only": "Call: not asked. The short text has only spaces. Type a text, or empty the box to call with no text.",
+    "main-call-box.text-label": "Short text with the call (AMD). It is optional. It can have {max} characters: capital letters, digits and common marks.",
+    "main-call-box.title": "Call {to} (Enter asks, Esc closes)",
+    "main-call-box.where-heard": "In the {service} service, on {channel}, where it was last heard. This station offers no pick by link quality.",
+    "main-call-box.where-lqa": "In the {service} service. The station picks the best channel by link quality. With no measurement for this station, it calls on the radio's channel as now. The question names the channel.",
+    "main-call-box.where-lqa-heard": "In the {service} service. The station picks the best channel by link quality. With no measurement for this station, it calls on {channel}, where it was last heard. The question names the channel.",
+    "main-call-box.where-now": "In the {service} service, on the radio's channel as now. This station offers no pick by link quality, and the station was not heard on a channel this service calls on.",
+    "main-call-stage": "pick a station you can hear and press Call (Shift+C), or from the Station book: F8, x, b, then l",
     "main-call-title": "Call",
     "main-contact-text": "{last}  {signal}",
     "main-contact.name": "  {name}",
@@ -409,7 +474,7 @@
     "main-contact.star": "* ",
     "main-contacts-none": "no stations heard",
     "main-contacts-none.reading": "wait for the stations heard...",
-    "main-contacts-title": "Contacts",
+    "main-contacts-title": "Stations you can hear",
     "main-contacts-title.sinad": " · SINAD/141B",
     "main-contacts-title.source": " ({source})",
     "main-decode-channel": "Channel: {value}",
@@ -471,6 +536,12 @@
     "main-services": "Services: ",
     "main-services.none": "none worked",
     "main-sinad-title": "SINAD {quality}",
+    "main-station.call-hint": "links by 2G ALE. You can add a short text of {max} characters.",
+    "main-station.call-up": "Call: not asked. A call to {to} is up or in progress. End it in the Station book (r) first.",
+    "main-station.hint": "Pick a station (PgUp, PgDn or a click), then Call (Shift+C).",
+    "main-station.no-service": "Call to {to}: not asked. This station sends in more than one service, or in none. Call it from the Station book.",
+    "main-station.pick-first": "Call: pick a station you can hear first (PgUp, PgDn or a click)",
+    "main-station.wait-read": "Call: not asked. The state of the last call is not read. Try again in a moment.",
     "main-title.operate": "Start",
     "main-title.station": "Start",
     "main-window": "window {window}/{windows}{state}{names}",

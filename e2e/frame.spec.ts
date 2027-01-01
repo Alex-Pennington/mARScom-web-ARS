@@ -1,6 +1,6 @@
 // The frame walk (spec sections 2, 3 and 8): every screen by key and by mouse, against the stub.
 import { expect, test } from '@playwright/test';
-import { expectFrame, openByRail, openStub } from './helpers';
+import { expectFrame, openByRail, openStub, stationStart } from './helpers';
 import { expectEntry, expectHolds, key, literal, words } from './sheet';
 
 const OPERATE = { m: 'MSG-INBOX', c: 'MSG-COMPOSE', o: 'MSG-OUTBOX' };
@@ -12,8 +12,8 @@ test('starts in Operate on MAIN with the whole frame', async ({ page }) => {
   await expectEntry(page.getByTestId('layer'), 'layer.operate');
   await expect(page.getByTestId('clock')).toHaveText(/^\d\d:\d\d:\d\dZ$/);
   await expectFrame(page);
-  // The Operate F-keys in order, each its key and its label from the sheet's fkeys table.
-  const bar = ['guide', 'compose', 'inbox', 'outbox', 'layer-station', 'main', 'emcon', 'theme'].map((n) => key('fkeys', n)).map((k) => literal(`${k.key} ${k.label}`));
+  // The ham Start's F-keys in order, each its key and its label from the sheet's fkeys table.
+  const bar = ['guide', 'layer-station', 'emcon'].map((n) => key('fkeys', n)).map((k) => literal(`${k.key} ${k.label}`));
   await expect(page.getByTestId('fkey-bar')).toHaveText(new RegExp(bar.join('.*')));
   for (const f of ['F4', 'F6', 'F7', 'F9']) await expect(page.getByTestId(`fkey-${f}`)).toHaveCount(0);
 });
@@ -97,7 +97,7 @@ test('keyboard: F-keys, the guide, themes and text size', async ({ page }) => {
 
 test('mouse: rail, F-key bar, status counters, hover help and right click', async ({ page }) => {
   await openStub(page);
-  await page.getByTestId('rail-MSG-INBOX').click();
+  await openByRail(page, 'MSG-INBOX'); // by Station setup's Start: the ham Start draws no rail
   await expect(page.getByTestId('screen-id')).toHaveText('MSG-INBOX');
   // The rail is on MAIN only (sheet layout rail-screens).
   await expect(page.getByTestId('rail')).toHaveCount(0);
@@ -105,9 +105,13 @@ test('mouse: rail, F-key bar, status counters, hover help and right click', asyn
   await expect(page.getByTestId('screen-id')).toHaveText('MSG-OUTBOX');
   await page.mouse.click(700, 300, { button: 'right' });
   await expect(page.getByTestId('screen-id')).toHaveText('MSG-INBOX');
-  await openByRail(page, 'MAIN');
+  // The counters are on the station's own Start (F8 from the ham Start); then back to Operate.
+  await page.keyboard.press('F10');
+  await stationStart(page);
   await page.getByTestId('st-failed').click();
   await expect(page.getByTestId('screen-id')).toHaveText('MSG-OUTBOX');
+  await page.keyboard.press('F8');
+  await expectEntry(page.getByTestId('layer'), 'layer.operate');
   await page.getByTestId('fkey-F8').hover();
   await expect(page.getByTestId('help-line')).toHaveText(key('fkeys', 'layer-station').help);
   await page.getByTestId('fkey-F8').click();

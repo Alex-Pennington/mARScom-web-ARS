@@ -42,7 +42,7 @@ import { RecordPanel, SETTINGS_POLL_MS, useSettingsList, type FieldDef } from '.
 import { availability, canonKey, lockedWhy, otherChoice, settingsOf, valueText } from './rows';
 import { itemService, sendable, serviceKey, serviceName, shownService, stationServices, type ServiceRow } from '../../core/services';
 import { aleKind } from '../../core/ale-address';
-import { aleAddress, aleView, answerLine, callLine, clockText, followOnWords, liveCall, lqaText, type AleCall, type AleLqaStored, type FollowOnChoice, type FollowOnRole } from '../../core/ale';
+import { AMD_MAX, aleAddress, aleView, amdOk, amdText, answerLine, callLine, clockText, followOnWords, liveCall, lqaText, type AleCall, type AleLqaStored, type FollowOnChoice, type FollowOnRole } from '../../core/ale';
 import type { Api } from '../../core/api';
 import type { ConfirmSpec } from '../../confirm/controller';
 
@@ -141,8 +141,13 @@ export function entryOf(v: Record<string, string>, services: readonly ServiceRow
  * BOOK l: the question that places an ALE call to an entry (the Confirmer prepares it with the core,
  * then ale_call_confirm after the keyboard y), or why the entry cannot be called.
  */
-export function aleCallSpec(e: Entry, name: (service: string) => string, done: () => void, channel = '', pick: FollowOnRole | (LqaChoice & { followOn?: FollowOnRole }) = {}): ConfirmSpec | string {
+export function aleCallSpec(e: Entry, name: (service: string) => string, done: () => void, channel = '', pick: FollowOnRole | (LqaChoice & { followOn?: FollowOnRole }) = {}, text = ''): ConfirmSpec | string {
   const lqa = typeof pick === 'string' ? { followOn: pick } : pick;
+  // The call's short text (AMD), as the core takes it. The core refuses it with a follow-on or an LQA poll.
+  // It is refused here, before any question, when the core would refuse it; with no text the field is left out.
+  const amd = amdText(text).trim();
+  if (amd && !amdOk(amd)) return t('book-ale-text.bad', { n: amd.length, max: AMD_MAX });
+  if (amd && (lqa.followOn || lqa.lqaPoll)) return t('book-ale-text.not-with');
   const a = aleAddress(e);
   if ('why' in a) return t('book-ale-call.refused-why', { why: a.why });
   const kind = aleKind(a.to);
@@ -156,7 +161,7 @@ export function aleCallSpec(e: Entry, name: (service: string) => string, done: (
       : t('book-ale-call.line', { name: e.name, to: a.to, service: name(e.service), channel: where })],
     question: t('book-ale-call.ask', { to: a.to }),
     refused: t('book-ale-call.not-placed', { to: a.to }),
-    ale: { to: a.to, service: e.service, ...(channel ? { channel } : {}), ...(lqa.followOn ? { followOn: lqa.followOn } : {}), ...(lqa.lqaPoll ? { lqa_poll: true } : {}), ...(lqa.lqaSelect ? { lqa_select: true } : {}), done },
+    ale: { to: a.to, service: e.service, ...(channel ? { channel } : {}), ...(lqa.followOn ? { followOn: lqa.followOn } : {}), ...(lqa.lqaPoll ? { lqa_poll: true } : {}), ...(lqa.lqaSelect ? { lqa_select: true } : {}), ...(amd ? { amd } : {}), done },
   };
 }
 
@@ -213,6 +218,16 @@ export function pickRows(r: { ok: boolean; channels?: unknown } | null, service:
   return out;
 }
 
+/**
+ * Start's Call: the channel a station was last heard on, when it is one of BOOK l's pick rows for the service
+ * (pickRows: a label of the service in channels_list, never a frequency); else ''. Read here, with the pick's
+ * own code, so the channel table is read for a call in one place.
+ */
+export async function heardCallChannel(api: Pick<Api, 'channels_list'>, service: string, heard: string): Promise<string> {
+  if (!heard) return '';
+  return pickRows(await api.channels_list(), service).some((r) => r.channel === heard) ? heard : '';
+}
+
 /** The pick's columns: the row, and the stored LQA beside it when the pick offers LQA. */
 const PICK_COLS = (stored: boolean): Column<PickRow>[] => [
   { head: t('book-ale-pick.head'), cell: (r) => r.text },
@@ -254,7 +269,7 @@ export function Book() {
   const sel = selId === null ? -1 : rows.findIndex((r) => r.id === selId);
   const [edit, setEdit] = useState<{ isNew: boolean; values: Record<string, string> } | null>(null);
   /** BOOK l's pick of channel: its rows and the picked one, while it is open. */
-  const [pick, setPick] = useState<{ rows: ReturnType<typeof pickRows>; sel: number; to: string; editing?: boolean; channels: Awaited<ReturnType<Api["channels_list"]>> } | null>(null);
+  const [pick, setPick] = useState<{ rows: ReturnType<typeof pickRows>; sel: number; to: string; editing?: boolean; text: string; texting?: boolean; channels: Awaited<ReturnType<Api["channels_list"]>> } | null>(null);
   /** BOOK X and I (18d33ed): the book as CSV, shown read only; or CSV typed or pasted to import. */
   const [csvPane, setCsvPane] = useState<{ kind: 'export' | 'import'; text: string } | null>(null);
   useEffect(() => {
@@ -281,14 +296,15 @@ export function Book() {
     const spec = aleCallSpec(cur.kind === 'collective' ? { ...cur, members: members.join(';') } : cur, (k) => serviceName(sv, k), () => void aleRead.load());
     if (typeof spec === 'string') return say(spec, true);
     const r = await api.channels_list();
-    setPick({ channels: r, to: spec.ale!.to, rows: pickRows(r, cur.service, { lqaSelect: ale.lqaSelect, lqaPoll: ale.lqaPoll, store: ale.store, to: spec.ale?.to, choices: ale.followOn }), sel: 0 });
+    setPick({ channels: r, to: spec.ale!.to, rows: pickRows(r, cur.service, { lqaSelect: ale.lqaSelect, lqaPoll: ale.lqaPoll, store: ale.store, to: spec.ale?.to, choices: ale.followOn }), sel: 0, text: '' });
   };
   const pickAsk = () => {
     if (!pick || !cur) return setPick(null);
     if (!aleKind(pick.to)) return say(t('ale.no-group-calls'), true);
-    const spec = aleCallSpec({ ...cur, kind: 'station', ale: pick.to }, (k) => serviceName(sv, k), () => void aleRead.load(), pick.rows[pick.sel]?.channel ?? '', pick.rows[pick.sel]);
-    setPick(null);
+    const spec = aleCallSpec({ ...cur, kind: 'station', ale: pick.to }, (k) => serviceName(sv, k), () => void aleRead.load(), pick.rows[pick.sel]?.channel ?? '', pick.rows[pick.sel], pick.text);
+    // A refusal here leaves the pick open, so the text typed is not lost.
     if (typeof spec === 'string') return say(spec, true);
+    setPick(null);
     ask(spec);
   };
   const aleEnd = () => {
@@ -328,7 +344,8 @@ export function Book() {
   };
   const back: Action = act('book', edit || csvPane ? 'close' : 'back', () => (edit ? setEdit(null) : csvPane ? setCsvPane(null) : dispatch({ type: 'back' })), edit || csvPane ? { closesBox: true as const } : {});
   const actions: Action[] = pick ? [
-    act('book', 'pick-to', () => setPick({ ...pick, editing: true })),
+    act('book', 'pick-to', () => setPick({ ...pick, editing: true, texting: false })),
+    act('book', 'pick-text', () => setPick({ ...pick, texting: true, editing: false })),
     act('book', 'pick-ask', pickAsk, { changes: true }),
     act('book', 'pick-close', () => setPick(null), { closesBox: true as const }),
     ...moveActions(pick.sel, pick.rows.length, (i) => setPick({ ...pick, sel: i })),
@@ -389,6 +406,20 @@ export function Book() {
                 setPick({ ...pick, editing: false });
               }
             }} /></label> : <div data-testid="book-ale-destination">{pick.to}</div>}
+          {pick.texting ? <label>
+            <span data-testid="book-text-label" {...tt('book-ale-text.label', { max: AMD_MAX })} />
+            <input autoFocus data-testid="book-text" className={css.input} style={{ width: '92ch', maxWidth: '80%' }} value={pick.text} spellCheck={false} autoComplete="off"
+            onChange={e => setPick({ ...pick, text: amdText(e.target.value) })} onKeyDown={e => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                e.stopPropagation();
+                setPick({ ...pick, texting: false });
+              }
+            }} />
+            <span data-testid="book-text-count" className={pick.text.trim() && !amdOk(pick.text.trim()) ? css.errorText : css.dim} {...tt('book-ale-text.count', { n: pick.text.trim().length, max: AMD_MAX })} />
+          </label> : pick.text.trim()
+            ? <div data-testid="book-ale-text" {...tt('book-ale-text.with', { text: pick.text.trim() })} />
+            : <div data-testid="book-ale-text-none" className={css.dim} {...tt('book-ale-text.none', { max: AMD_MAX })} />}
           <MsgList testid="book-ale-pick-list" rows={pick.rows} columns={PICK_COLS(aleKind(pick.to) === 'individual' && (ale.lqaSelect || ale.lqaPoll))} sel={pick.sel} onSelect={(i) => setPick({ ...pick, sel: i })}
             onOpen={(i) => setPick({ ...pick, sel: i })} empty={t('book-ale-pick-list.empty')} />
         </div>

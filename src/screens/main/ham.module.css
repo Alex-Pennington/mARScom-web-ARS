@@ -1,0 +1,189 @@
+/* The ham Start (mARScom-web-ARS): stations you can hear, the picked station with Call, what came in. */
+.start {
+  padding: 1em 2ch;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1em 2ch;
+  align-items: start;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  padding: 0.9em 2ch;
+  margin-bottom: 1em;
+}
+
+.cardTitle {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--bright);
+  margin-bottom: 0.3em;
+}
+
+.note {
+  color: var(--dim);
+  margin-bottom: 0.6em;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.25em;
+}
+
+.table th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--dim);
+  padding: 0.2em 1ch;
+}
+
+.table td {
+  padding: 0.55em 1ch;
+  cursor: pointer;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+}
+
+.call {
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--bright);
+}
+
+.name {
+  color: var(--dim);
+  margin-left: 1ch;
+}
+
+.picked td {
+  border-top: 2px solid var(--amber);
+  border-bottom: 2px solid var(--amber);
+}
+
+.table td:first-child {
+  border-left: 2px solid transparent;
+}
+
+.table td:last-child {
+  border-right: 2px solid transparent;
+}
+
+.picked td:first-child {
+  border-left: 2px solid var(--amber);
+  border-radius: 6px 0 0 6px;
+}
+
+.picked td:last-child {
+  border-right: 2px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+}
+
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1em;
+  margin-right: 1ch;
+  vertical-align: baseline;
+}
+
+.bars i {
+  width: 4px;
+  color: var(--dim);
+  background: currentColor;
+  opacity: 0.3;
+}
+
+.bars i[data-on='true'] {
+  color: var(--green);
+  background: currentColor;
+  opacity: 1;
+}
+
+.bigCall {
+  font-size: 1.7em;
+  font-weight: 700;
+  color: var(--bright);
+  margin-right: 1.5ch;
+}
+
+.callRow {
+  display: flex;
+  gap: 2ch;
+  align-items: center;
+  margin: 0.8em 0 0.4em;
+}
+
+.callButton {
+  flex: 0 0 auto;
+  min-width: 14ch;
+  padding: 0.6em 2ch;
+  font: inherit;
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.callButton:disabled {
+  color: var(--dim);
+  background: transparent;
+  border-color: var(--line);
+  cursor: default;
+}
+
+.plainButton {
+  padding: 0.5em 2ch;
+  font: inherit;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.silence {
+  border: 1px solid var(--red);
+  border-radius: 6px;
+  color: var(--red);
+  font-weight: 700;
+  padding: 0.5em 2ch;
+}
+
+.incoming {
+  border-color: var(--amber);
+}
+
+.cameRow {
+  display: grid;
+  grid-template-columns: 7ch 16ch minmax(0, 1fr);
+  gap: 1ch;
+  padding: 0.45em 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.kind {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 0.6ch;
+  align-self: center;
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.good {
+  color: var(--green);
+}

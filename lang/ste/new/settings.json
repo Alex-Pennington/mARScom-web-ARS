@@ -52,6 +52,10 @@
         "help": "Close the pick. The core asks nothing.",
         "label": "Close"
       },
+      "pick-text": {
+        "help": "Type a short text that goes with the call (an ALE text message, AMD). It can have 90 characters. Press Enter to go back to the channel list.",
+        "label": "Short text"
+      },
       "pick-to": {
         "help": "Type an ALE address, a group, AllCall or AnyCall. Use commas between group addresses. Press Enter to go back to the channel list.",
         "label": "Address"
@@ -456,6 +460,7 @@
     "act.what.saved": "saved it",
     "act.what.set": "set it",
     "act.what.zeroized": "zeroized it",
+    "ale.amd.unconfirmed": "The core did not confirm the short text.",
     "ale.follow-on.data": "Data follow-on",
     "ale.follow-on.unconfirmed": "The core did not confirm the follow-on role that you selected.",
     "ale.follow-on.voice": "Voice follow-on",
@@ -492,6 +497,12 @@
     "book-ale-pick.lqa-none": "none stored",
     "book-ale-pick.poll": "LQA poll on {channel}",
     "book-ale-pick.ranked": "Best channel by LQA",
+    "book-ale-text.bad": "ALE call: not asked. The short text has {n} characters, or it has a character that the call cannot carry. It takes 1 to {max} characters: capital letters, digits, the space and the marks up to the underscore. Press m to change it.",
+    "book-ale-text.count": "{n} of {max}",
+    "book-ale-text.label": "Short text with the call (AMD). It can have {max} characters: capital letters, digits and common marks.",
+    "book-ale-text.none": "No short text with the call. Press m to add one. It can have {max} characters.",
+    "book-ale-text.not-with": "ALE call: not asked. A short text cannot go with an LQA poll or a follow-on. Pick a channel row, or clear the text (m).",
+    "book-ale-text.with": "Short text with the call: {text}",
     "book-ale-title": "ALE calls (l calls the picked station, r ends the link)",
     "book-ale-why": "ALE calls: {why}",
     "book-auto": "Add calls heard to the book:",
