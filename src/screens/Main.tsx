@@ -42,7 +42,7 @@ import { toneClass } from './rxlog/RxLog';
 import { CallPrompt } from './settings/Identity';
 import { sendable, serviceName, worked } from '../core/services';
 import { AMD_MAX, amdOk, amdText, liveCall } from '../core/ale';
-import { aleCallSpec } from './settings/Book';
+import { aleCallSpec, heardCallChannel } from './settings/Book';
 import { heardSlots, popupCheck, popupLines } from './decode';
 import { whenText } from './msg/rows';
 import { askTrim, trimLine } from './radio/trim';
@@ -191,7 +191,7 @@ export function Main() {
   // only open it, and only the keyboard y places the call.
   const contacts = contactRows(hd);
   const [stationId, setStationId] = useState<string | null>(null);
-  const [callBox, setCallBox] = useState<{ to: string; service: string; text: string } | null>(null);
+  const [callBox, setCallBox] = useState<{ to: string; service: string; channel: string; lqa: boolean; text: string } | null>(null);
   // After a y, no second call is asked before ale_calls has been read again.
   const [unread, setUnread] = useState(false);
   const picked = contacts.find((c) => c.address === stationId);
@@ -200,7 +200,7 @@ export function Main() {
     const at = contacts.findIndex((c) => c.address === stationId);
     setStationId(contacts[at < 0 ? (by > 0 ? 0 : contacts.length - 1) : Math.min(contacts.length - 1, Math.max(0, at + by))].address);
   };
-  const openCall = (c: ContactRow | undefined = picked) => {
+  const openCall = async (c: ContactRow | undefined = picked) => {
     if (!c) return say(t('main-station.pick-first'), true);
     if (unread) return say(t('main-station.wait-read'), true);
     const up = liveCall(aleSeen);
@@ -209,14 +209,17 @@ export function Main() {
     const can = sendable(station.list);
     const service = can.some((x) => x.service === c.service) ? c.service : can.length === 1 ? can[0].service : '';
     if (!service) return say(t('main-station.no-service', { to: c.address }), true);
-    // The channel: the radio's channel as now (BOOK l's first row). Another channel is BOOK's pick.
+    // The channel: where the station was last heard, when the service may call there (BOOK l's pick rows). Else
+    // the controller's own choice by LQA where it advertises one; else the radio's channel as now (the pick's
+    // first row). The question names the channel the core holds, whichever it is.
+    const channel = await heardCallChannel(api, service, c.channel);
     setStationId(c.address);
-    setCallBox({ to: c.address, service, text: '' });
+    setCallBox({ to: c.address, service, channel, lqa: !channel && aleSeen.lqaSelect === true, text: '' });
   };
   const askCall = () => {
     if (!callBox) return;
     const spec = aleCallSpec({ name: callBox.to, kind: 'station', call: callBox.to, ri: '', ale: callBox.to, members: '', note: '', service: callBox.service },
-      (k) => serviceName(station, k), () => { setUnread(true); void ale.load().finally(() => setUnread(false)); }, '', {}, callBox.text);
+      (k) => serviceName(station, k), () => { setUnread(true); void ale.load().finally(() => setUnread(false)); }, callBox.channel, callBox.lqa ? { lqaSelect: true } : {}, callBox.text);
     // A refusal leaves the box open, so the text typed is not lost.
     if (typeof spec === 'string') return say(spec, true);
     setCallBox(null);
@@ -235,7 +238,7 @@ export function Main() {
     { ...sheetKey('main', 'received-open'), bar: false, run: () => { if (pickedRow) openRow(pickedRow); } },
     { ...sheetKey('main', 'station-down'), run: () => moveStation(1) },
     { ...sheetKey('main', 'station-up'), bar: false, run: () => moveStation(-1) },
-    { ...sheetKey('main', 'station-call', { changes: true }), run: () => openCall() },
+    { ...sheetKey('main', 'station-call', { changes: true }), run: () => void openCall() },
   ]);
   const sig = signalParts(state.radio.scanner, fd, state.radio.health);
   // A failed read keeps the last line; a core without rx_log says why.
@@ -294,21 +297,23 @@ export function Main() {
         {contacts.length === 0 && <div data-testid="main-contacts-none" className={css.dim} {...(hd ? tt('main-contacts-none') : tt('main-contacts-none.reading'))} />}
         {contacts.map((c) => (
           <div key={c.address} data-testid="contact" data-id={c.address} title={contactTitle(c, now)} data-selected={c.address === stationId ? 'true' : 'false'} aria-selected={c.address === stationId}
-            className={c.address === stationId ? css.selRow : undefined} onClick={() => setStationId(c.address)} onDoubleClick={() => openCall(c)}>
+            className={c.address === stationId ? css.selRow : undefined} onClick={() => setStationId(c.address)} onDoubleClick={() => void openCall(c)}>
             {c.favourite ? t('main-contact.star') : t('main-contact.no-star')}<b>{c.address.slice(0, 12)}</b> {contactText(c, now)}{c.name ? t('main-contact.name', { name: c.name }) : ''}
           </div>
         ))}
         {contacts.length > 0 && !callBox && (
           <div data-testid="main-station">
             {picked
-              ? <><b data-testid="main-station-picked">{picked.address}</b>{' '}<button type="button" data-testid="main-station-call" className={css.chip} onClick={() => openCall()}>{sheetKey('main', 'station-call').label}</button>{' '}<span data-testid="main-station-call-hint" className={css.dim} {...tt('main-station.call-hint', { max: AMD_MAX })} /></>
+              ? <><b data-testid="main-station-picked">{picked.address}</b>{' '}<button type="button" data-testid="main-station-call" className={css.chip} onClick={() => void openCall()}>{sheetKey('main', 'station-call').label}</button>{' '}<span data-testid="main-station-call-hint" className={css.dim} {...tt('main-station.call-hint', { max: AMD_MAX })} /></>
               : <span data-testid="main-station-hint" className={css.dim} {...tt('main-station.hint')} />}
           </div>
         )}
         {callBox && (
           <div className={css.panel} data-testid="main-call-box">
             <div data-testid="main-call-box-title" className={css.panelTitle} {...tt('main-call-box.title', { to: callBox.to })} />
-            <div data-testid="main-call-box-where" {...tt('main-call-box.where-now', { service: serviceName(station, callBox.service) })} />
+            <div data-testid="main-call-box-where" {...(callBox.channel ? tt('main-call-box.where-heard', { service: serviceName(station, callBox.service), channel: callBox.channel })
+              : callBox.lqa ? tt('main-call-box.where-lqa', { service: serviceName(station, callBox.service) })
+                : tt('main-call-box.where-now', { service: serviceName(station, callBox.service) }))} />
             <label>
               <span data-testid="main-call-text-label" {...tt('main-call-box.text-label', { max: AMD_MAX })} />
               <input autoFocus data-testid="main-call-text" className={css.input} style={{ width: '100%' }} value={callBox.text} spellCheck={false} autoComplete="off"

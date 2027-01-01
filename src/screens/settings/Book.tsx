@@ -218,6 +218,16 @@ export function pickRows(r: { ok: boolean; channels?: unknown } | null, service:
   return out;
 }
 
+/**
+ * Start's Call: the channel a station was last heard on, when it is one of BOOK l's pick rows for the service
+ * (pickRows: a label of the service in channels_list, never a frequency); else ''. Read here, with the pick's
+ * own code, so the channel table is read for a call in one place.
+ */
+export async function heardCallChannel(api: Pick<Api, 'channels_list'>, service: string, heard: string): Promise<string> {
+  if (!heard) return '';
+  return pickRows(await api.channels_list(), service).some((r) => r.channel === heard) ? heard : '';
+}
+
 /** The pick's columns: the row, and the stored LQA beside it when the pick offers LQA. */
 const PICK_COLS = (stored: boolean): Column<PickRow>[] => [
   { head: t('book-ale-pick.head'), cell: (r) => r.text },

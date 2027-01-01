@@ -94,6 +94,72 @@ describe('Start: call a station you can hear, with a short text', () => {
     expect(prepares(core)).toEqual([]);
   });
 
+  /** The first station heard, as the core gives it, with its last channel set. */
+  const heardOn = (core: StubCore, channel: string) => {
+    const handle = core.handle.bind(core);
+    core.handle = (request) => {
+      const reply = handle(request);
+      if (request.cmd !== 'heard_stations' || !Array.isArray(reply.stations)) return reply;
+      return { ...reply, stations: (reply.stations as Record<string, unknown>[]).map((x, i) => (i === 0 ? { ...x, last_channel: channel } : x)) };
+    };
+  };
+  const firstService = async (core: StubCore) => {
+    const r = core.handle({ cmd: 'heard_stations', limit: 200 });
+    return String((r.stations as Record<string, unknown>[])[0].service);
+  };
+
+  it('calls on the channel the station was last heard on, when the service calls there; the question names it', async () => {
+    const core = new StubCore();
+    const service = await firstService(core);
+    const put = core.handle({ cmd: 'channel_put', name: 'HEARD-1', service });
+    expect(put.ok).toBe(true);
+    heardOn(core, 'HEARD-1');
+    await start(core);
+    const to = await openBox();
+    expect(screen.getByTestId('main-call-box-where').getAttribute('data-text-id')).toBe('main-call-box.where-heard');
+    expect(screen.getByTestId('main-call-box-where').textContent).toContain('HEARD-1');
+    fireEvent.click(screen.getByTestId('main-call-ask'));
+    await waitFor(() => expect(screen.getByTestId('confirm').textContent).toContain('HEARD-1'));
+    expect(prepares(core).at(-1)).toMatchObject({ to, channel: 'HEARD-1' });
+    expect(prepares(core).at(-1)).not.toHaveProperty('lqa_select');
+  });
+
+  it('heard on a channel the service does not call on: the station picks by link quality where it offers that, else the radio\'s channel as now', async () => {
+    const core = new StubCore();
+    heardOn(core, 'NOT-A-CHANNEL');
+    await start(core);
+    await openBox();
+    expect(screen.getByTestId('main-call-box-where').getAttribute('data-text-id')).toBe('main-call-box.where-now');
+    fireEvent.click(screen.getByTestId('main-call-ask'));
+    await screen.findByTestId('confirm');
+    expect(prepares(core).at(-1)).not.toHaveProperty('channel');
+    expect(prepares(core).at(-1)).not.toHaveProperty('lqa_select');
+    cleanup();
+
+    const ranked = new StubCore();
+    heardOn(ranked, 'NOT-A-CHANNEL');
+    // The controller advertises its own choice by LQA (ale_calls.ale.lqa_select); the practice core does not.
+    const handle = ranked.handle.bind(ranked);
+    ranked.handle = (request) => {
+      const reply = handle(request);
+      if (request.cmd === 'ale_calls' && reply.ok) return { ...reply, ale: { ...(reply.ale as object), lqa_select: true } };
+      // The core's summary names the choice (api_ale.cpp prepare_reply: lqa_select, lqa_ranked); the practice core's does not.
+      if (request.cmd === 'ale_call_prepare' && reply.ok && request.lqa_select)
+        return { ...reply, confirm: { ...(reply.confirm as object), lqa_select: true, lqa_ranked: false } };
+      return reply;
+    };
+    await start(ranked);
+    await waitFor(() => expect(ranked.calls.some((x) => x.cmd === 'ale_calls')).toBe(true));
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    await openBox();
+    expect(screen.getByTestId('main-call-box-where').getAttribute('data-text-id')).toBe('main-call-box.where-lqa');
+    fireEvent.click(screen.getByTestId('main-call-ask'));
+    await screen.findByTestId('confirm');
+    expect(prepares(ranked).at(-1)).not.toHaveProperty('channel');
+    expect(prepares(ranked).at(-1)?.lqa_select).toBeTruthy();
+    expect(screen.getByTestId('confirm').textContent).toContain(t('ale.confirm-lqa-default'));
+  });
+
   it('EMCON on: the core refuses, no question opens and nothing is sent', async () => {
     const core = await start();
     core.emcon = true;
