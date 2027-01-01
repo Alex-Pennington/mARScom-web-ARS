@@ -241,6 +241,7 @@
     "main-ale-up.since": " since {time}",
     "main-ale-where": "on {channel} ({service})",
     "main-ale-why": ": {why}",
+    "main-call-box.spaces-only": "Call: not asked: the short text has spaces only. Type a text, or empty the box to call with no text.",
     "main-call-box.text-label": "Short text with the call, if you like (AMD, up to {max} characters: capitals, digits and common marks)",
     "main-call-box.title": "Call {to} (Enter asks, Esc closes)",
     "main-call-box.where-heard": "In the {service} service, on {channel}, where it was last heard. This station offers no pick by link quality.",
