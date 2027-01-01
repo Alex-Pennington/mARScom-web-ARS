@@ -36,11 +36,13 @@ const additions = {
 // The content check of a live burst added its words (the entries with `check`, `rxlog-quality` and
 // `heard` in their names) and reworded the check's sentences; no key entry changed.
 // The first start's call help says the rule of a new call (mARScom-apps#57); no other entry changed.
+// The GUIDE topic keys show as Left and Right, the names on the keyboard; no words changed.
+// A book entry whose call messages do not take says why (`book-not-messages`, `act.book.service-no-messages`).
 test('only the eight off-bar references differ from the pinned working sheets', () => {
   for (const [dir, digest] of Object.entries({
-    'sheets/new': '33a1dabf6672df51f7451da0c0c5626e2428b2d22a82cdf6cf9abc65ca2b1f8e',
-    'lang/en/new': '5efc10b5ef56846588dd7166300282a891d4204f9d5d86fc5f0d2394a3bf2727',
-    'lang/ste/new': '831bc8c7ca9b02309d7e60787dd9b47fefa6b9d4eabae4ece61e3d87f91de44e',
+    'sheets/new': '1b72b0771e9159dd94763e3197bd966c6236024d8e887fd61885997f6d3f58e9',
+    'lang/en/new': '4526070a2cc36e323fa407ffc5ef49318585240774faa1070df2def636f45192',
+    'lang/ste/new': 'f6b6eebb52ea6afec7b98ab2f8fa6ca7b1d1e7fbcccbd5519f4cf907598d7af6',
   })) {
     const hash = createHash('sha256');
     for (const source of files(dir)) {

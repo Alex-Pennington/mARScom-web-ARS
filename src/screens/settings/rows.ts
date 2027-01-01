@@ -9,7 +9,7 @@
 
 import type { CoreReply } from '../../core/types';
 import { freqNotShown, looksLikeFreq, safeText, unknownCmd } from '../rxlog/rx';
-import { stationProblem } from '../../core/addresses';
+import { stationCallProblem } from '../../core/addresses';
 import { t } from '../../sheet';
 
 type O = Record<string, unknown>;
@@ -104,7 +104,7 @@ const isPlumbing = (key: string, group = '') => {
  * can put traffic on the air, key the radio, or throw traffic away.
  */
 export const MIN_GATE: Readonly<Record<string, Gate>> = {
-  'tx-mode': 'confirm', 'ptt-line': 'confirm', 'cat-ptt': 'confirm',
+  'tx-mode': 'confirm', 'ptt-line': 'confirm',
   station: 'confirm', 'expire-h': 'confirm', 'parts-hold-h': 'confirm',
 };
 const RANK: Record<Gate, number> = { none: 0, confirm: 1, traffic: 2 };
@@ -147,7 +147,7 @@ export function settingOf(x: unknown): Setting | null {
 
 /** settings_list's `settings` as rows (the core's docs/api.md, 6397d05). */
 /** Rows the core has retired: never drawn, whatever the core sends (the core's docs/api.md, "settings_list"). */
-export const RETIRED = new Set(['world', 'tx-world', 'parts-resend-per-hour']);
+export const RETIRED = new Set(['world', 'tx-world', 'parts-resend-per-hour', 'cat-ptt']);
 
 export function settingsOf(r: CoreReply | null): Setting[] {
   if (!r?.ok || !Array.isArray(r.settings)) return [];
@@ -205,7 +205,7 @@ export function valueProblem(s: Setting, value: string): string | null {
   // A value that looks like a frequency is never sent from here, nor from any screen.
   if (looksLikeFreq(value) || looksLikeFreq(s.unit ? `${value} ${s.unit}` : value)) return freqNotShown();
   // The core's address rules (core/addresses.ts).
-  if (s.type === 'call' || canonKey(s.key) === 'station') return stationProblem(value, t('settings.station-call'));
+  if (s.type === 'call' || canonKey(s.key) === 'station') return stationCallProblem(value, s.value, t('settings.station-call'));
   if (s.type === 'int') {
     if (!/^-?\d+$/.test(value) || !Number.isSafeInteger(Number(value))) return t('settings.range.int');
     const n = Number(value);

@@ -1,9 +1,10 @@
 {
  "core_fields": {
   "error": [
-   "apps/gale-web/src/confirm/controller.ts:1115",
-   "apps/gale-web/src/confirm/controller.ts:333",
-   "apps/gale-web/src/confirm/controller.ts:709",
+   "apps/gale-web/src/confirm/controller.ts:1189",
+   "apps/gale-web/src/confirm/controller.ts:374",
+   "apps/gale-web/src/confirm/controller.ts:655",
+   "apps/gale-web/src/confirm/controller.ts:780",
    "apps/gale-web/src/confirm/gate.ts:28",
    "apps/gale-web/src/confirm/store.ts:48",
    "apps/gale-web/src/confirm/store.ts:64",
@@ -11,9 +12,9 @@
    "apps/gale-web/src/frame/radio-state.ts:84",
    "apps/gale-web/src/frame/radio-state.ts:85",
    "apps/gale-web/src/screens/Setup.tsx:57",
-   "apps/gale-web/src/screens/Station.tsx:70",
+   "apps/gale-web/src/screens/Station.tsx:69",
    "apps/gale-web/src/screens/bbs/BbsGuard.tsx:54",
-   "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:126",
+   "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:127",
    "apps/gale-web/src/screens/bbs/BbsSetup.tsx:42",
    "apps/gale-web/src/screens/chat/Chat.tsx:90",
    "apps/gale-web/src/screens/compose/reference.ts:43",
@@ -37,7 +38,7 @@
    "apps/gale-web/src/screens/radio/radios.ts:122",
    "apps/gale-web/src/screens/resends/Resends.tsx:77",
    "apps/gale-web/src/screens/rxlog/rx.ts:165",
-   "apps/gale-web/src/screens/settings/Book.tsx:312",
+   "apps/gale-web/src/screens/settings/Book.tsx:317",
    "apps/gale-web/src/screens/settings/rows.ts:234",
    "apps/gale-web/src/screens/settings/rows.ts:75",
    "apps/gale-web/src/screens/steps/Steps.tsx:117",
@@ -46,18 +47,18 @@
    "apps/gale-web/src/screens/tuner/direct.ts:30"
   ],
   "label": [
-   "apps/gale-web/src/screens/Station.tsx:100",
-   "apps/gale-web/src/screens/Station.tsx:108",
-   "apps/gale-web/src/screens/steps/Steps.tsx:169",
-   "apps/gale-web/src/screens/steps/Steps.tsx:170",
+   "apps/gale-web/src/screens/Station.tsx:107",
+   "apps/gale-web/src/screens/Station.tsx:99",
    "apps/gale-web/src/screens/steps/Steps.tsx:171",
-   "apps/gale-web/src/screens/steps/Steps.tsx:174"
+   "apps/gale-web/src/screens/steps/Steps.tsx:172",
+   "apps/gale-web/src/screens/steps/Steps.tsx:173",
+   "apps/gale-web/src/screens/steps/Steps.tsx:176"
   ],
   "lines": [
    "apps/gale-web/src/screens/msg/View.tsx:266"
   ],
   "reason": [
-   "apps/gale-web/src/confirm/controller.ts:894"
+   "apps/gale-web/src/confirm/controller.ts:966"
   ],
   "source": [
    "apps/gale-web/src/frame/radio-state.ts:154",
@@ -66,16 +67,17 @@
    "apps/gale-web/src/screens/radio/Health.tsx:61"
   ],
   "via coreText()": [
-   "apps/gale-web/src/confirm/controller.ts:1067",
-   "apps/gale-web/src/confirm/controller.ts:1115",
-   "apps/gale-web/src/confirm/controller.ts:244",
-   "apps/gale-web/src/confirm/controller.ts:333",
-   "apps/gale-web/src/confirm/controller.ts:482",
-   "apps/gale-web/src/confirm/controller.ts:502",
-   "apps/gale-web/src/confirm/controller.ts:631",
-   "apps/gale-web/src/confirm/controller.ts:709",
-   "apps/gale-web/src/confirm/controller.ts:880",
-   "apps/gale-web/src/confirm/controller.ts:894",
+   "apps/gale-web/src/confirm/controller.ts:1141",
+   "apps/gale-web/src/confirm/controller.ts:1189",
+   "apps/gale-web/src/confirm/controller.ts:241",
+   "apps/gale-web/src/confirm/controller.ts:253",
+   "apps/gale-web/src/confirm/controller.ts:374",
+   "apps/gale-web/src/confirm/controller.ts:539",
+   "apps/gale-web/src/confirm/controller.ts:655",
+   "apps/gale-web/src/confirm/controller.ts:691",
+   "apps/gale-web/src/confirm/controller.ts:780",
+   "apps/gale-web/src/confirm/controller.ts:952",
+   "apps/gale-web/src/confirm/controller.ts:966",
    "apps/gale-web/src/screens/compose/reference.ts:43",
    "apps/gale-web/src/screens/compose/reference.ts:44",
    "apps/gale-web/src/screens/radio/trim.ts:24"
@@ -146,30 +148,30 @@
    "apps/gale-web/src/screens/rxlog/rx.ts:166",
    "apps/gale-web/src/screens/rxlog/rx.ts:327",
    "apps/gale-web/src/screens/settings/Book.tsx:119",
-   "apps/gale-web/src/screens/settings/Book.tsx:312",
-   "apps/gale-web/src/screens/settings/acts.ts:306",
-   "apps/gale-web/src/screens/settings/acts.ts:336",
-   "apps/gale-web/src/screens/settings/acts.ts:370",
-   "apps/gale-web/src/screens/settings/acts.ts:523",
-   "apps/gale-web/src/screens/settings/acts.ts:60",
-   "apps/gale-web/src/screens/settings/acts.ts:63",
-   "apps/gale-web/src/screens/settings/acts.ts:70",
+   "apps/gale-web/src/screens/settings/Book.tsx:317",
+   "apps/gale-web/src/screens/settings/acts.ts:307",
+   "apps/gale-web/src/screens/settings/acts.ts:337",
+   "apps/gale-web/src/screens/settings/acts.ts:371",
+   "apps/gale-web/src/screens/settings/acts.ts:524",
+   "apps/gale-web/src/screens/settings/acts.ts:61",
+   "apps/gale-web/src/screens/settings/acts.ts:64",
+   "apps/gale-web/src/screens/settings/acts.ts:71",
    "apps/gale-web/src/screens/settings/rows.ts:234",
    "apps/gale-web/src/screens/settings/rows.ts:75",
    "apps/gale-web/src/screens/settings/rows.ts:76"
   ],
   "warning": [
-   "apps/gale-web/src/screens/settings/acts.ts:60"
+   "apps/gale-web/src/screens/settings/acts.ts:61"
   ],
   "why": [
-   "apps/gale-web/src/confirm/controller.ts:805",
+   "apps/gale-web/src/confirm/controller.ts:877",
    "apps/gale-web/src/core/steps.ts:290",
    "apps/gale-web/src/core/steps.ts:292",
    "apps/gale-web/src/core/steps.ts:293",
    "apps/gale-web/src/frame/parts.tsx:361",
    "apps/gale-web/src/frame/radio-state.ts:159",
    "apps/gale-web/src/frame/radio-state.ts:84",
-   "apps/gale-web/src/screens/Station.tsx:100",
+   "apps/gale-web/src/screens/Station.tsx:99",
    "apps/gale-web/src/screens/compose/reference.ts:44",
    "apps/gale-web/src/screens/forms/gates.ts:282",
    "apps/gale-web/src/screens/keys/Keys.tsx:105",
@@ -182,13 +184,13 @@
    "apps/gale-web/src/screens/rxlog/RxLog.tsx:319",
    "apps/gale-web/src/screens/rxlog/rx.ts:166",
    "apps/gale-web/src/screens/settings/rows.ts:76",
-   "apps/gale-web/src/screens/steps/Steps.tsx:169"
+   "apps/gale-web/src/screens/steps/Steps.tsx:171"
   ]
  },
  "counts_by_surface": {
   "BANDS": {
    "internal": 1,
-   "operator": 16,
+   "operator": 17,
    "standard": 1
   },
   "BBS-GUARD": {
@@ -197,7 +199,7 @@
    "standard": 15
   },
   "BBS-ROUTES": {
-   "internal": 4,
+   "internal": 5,
    "operator": 72,
    "standard": 16
   },
@@ -208,8 +210,8 @@
   },
   "BOOK": {
    "internal": 4,
-   "operator": 88,
-   "standard": 30
+   "operator": 89,
+   "standard": 32
   },
   "CALLS": {
    "internal": 1,
@@ -232,13 +234,13 @@
    "standard": 0
   },
   "CONFIRM-PANEL": {
-   "internal": 46,
-   "operator": 101,
-   "standard": 7
+   "internal": 49,
+   "operator": 103,
+   "standard": 9
   },
   "CORE-TEXT": {
    "internal": 15,
-   "operator": 167,
+   "operator": 171,
    "standard": 30
   },
   "DETAILS": {
@@ -267,8 +269,8 @@
    "standard": 0
   },
   "FRAME": {
-   "internal": 3,
-   "operator": 92,
+   "internal": 4,
+   "operator": 94,
    "standard": 5
   },
   "HEALTH": {
@@ -388,7 +390,7 @@
   },
   "STATION": {
    "internal": 4,
-   "operator": 55,
+   "operator": 54,
    "standard": 0
   },
   "STATUS-STRIP": {
@@ -397,8 +399,8 @@
    "standard": 28
   },
   "STEPS": {
-   "internal": 3,
-   "operator": 69,
+   "internal": 4,
+   "operator": 70,
    "standard": 1
   },
   "TITLE-BAR": {
@@ -408,7 +410,7 @@
   },
   "TRAINING": {
    "internal": 5,
-   "operator": 29,
+   "operator": 31,
    "standard": 5
   },
   "TUNER": {
@@ -428,34 +430,34 @@
   },
   "guide": {
    "internal": 4,
-   "operator": 97,
+   "operator": 99,
    "standard": 0
   }
  },
  "internal_terms_ranked": [
   {
    "category": "core internal",
-   "hits": 165,
+   "hits": 166,
    "in_guide": 0,
    "on_every_screen": 10,
-   "on_operate": 85,
+   "on_operate": 86,
    "proposal": "Say 'station program' (or 'the station') in Operate text; keep 'core' in Station setup and the guide.",
    "purpose": "The word for the station program that holds messages and talks to the radio; used so a fault can be told apart from the screen's own.",
    "rule": "core-word",
-   "score": 490,
+   "score": 494,
    "standard_basis": "none found",
    "station_only": 70
   },
   {
    "category": "screen code",
-   "hits": 42,
+   "hits": 44,
    "in_guide": 0,
    "on_every_screen": 16,
-   "on_operate": 20,
+   "on_operate": 22,
    "proposal": "Show the plain screen name in the title bar and keep the code second, as the rail already does ('Waiting to send (OUTBOX)').",
    "purpose": "The screen id carried from gale-term's screen spec; the guide and the key help refer to a screen by it.",
    "rule": "screen-code",
-   "score": 214,
+   "score": 222,
    "standard_basis": "none found",
    "station_only": 6
   },
@@ -500,16 +502,16 @@
   },
   {
    "category": "controller internal",
-   "hits": 21,
+   "hits": 22,
    "in_guide": 0,
    "on_every_screen": 1,
    "on_operate": 14,
    "proposal": "Explain why the send is held and keep 'controller' on engineering screens.",
    "purpose": "Names the program that controls the radio; it explains why a send is held.",
    "rule": "controller",
-   "score": 70,
+   "score": 71,
    "standard_basis": "none found",
-   "station_only": 6
+   "station_only": 7
   },
   {
    "category": "controller internal",
@@ -523,6 +525,19 @@
    "score": 67,
    "standard_basis": "none found",
    "station_only": 7
+  },
+  {
+   "category": "API call or field name",
+   "hits": 28,
+   "in_guide": 0,
+   "on_every_screen": 2,
+   "on_operate": 7,
+   "proposal": "Never in Operate text; keep in the guide's technical lines.",
+   "purpose": "A core call or reply field named in text so a support person can match it to the API.",
+   "rule": "api-name",
+   "score": 63,
+   "standard_basis": "none found",
+   "station_only": 19
   },
   {
    "category": "scanner internal",
@@ -549,19 +564,6 @@
    "score": 60,
    "standard_basis": "none found",
    "station_only": 8
-  },
-  {
-   "category": "API call or field name",
-   "hits": 27,
-   "in_guide": 0,
-   "on_every_screen": 1,
-   "on_operate": 7,
-   "proposal": "Never in Operate text; keep in the guide's technical lines.",
-   "purpose": "A core call or reply field named in text so a support person can match it to the API.",
-   "rule": "api-name",
-   "score": 55,
-   "standard_basis": "none found",
-   "station_only": 19
   },
   {
    "category": "core internal",
@@ -604,16 +606,16 @@
   },
   {
    "category": "process name",
-   "hits": 11,
+   "hits": 12,
    "in_guide": 0,
    "on_every_screen": 0,
    "on_operate": 5,
    "proposal": "Keep on Station setup and HEALTH screens; drop from Operate text.",
    "purpose": "Names the program or host that did a thing; it is how a technician finds the log.",
    "rule": "proc-other",
-   "score": 26,
+   "score": 27,
    "standard_basis": "none found",
-   "station_only": 6
+   "station_only": 7
   },
   {
    "category": "screen code",
@@ -888,11 +890,11 @@
    "layer": "both"
   }
  },
- "source_digest": "cd8a233801be634903c6cf2798f328b7bc96785aa485f798b40fae314745a569",
+ "source_digest": "dc4c0452314b6c1b04cfeaded80a42128985e7e73d67fc7693a6343311c5dc2e",
  "standard_terms": [
   {
    "first_uses": [
-    "apps/gale-web/src/confirm/controller.ts:1064",
+    "apps/gale-web/src/confirm/controller.ts:1138",
     "apps/gale-web/src/screens/msg/Outbox.tsx:96",
     "apps/gale-web/src/screens/msg/View.tsx:399",
     "apps/gale-web/src/screens/msg/View.tsx:401",
@@ -936,33 +938,33 @@
   },
   {
    "first_uses": [
-    "apps/gale-web/src/App.tsx:472",
-    "apps/gale-web/src/confirm/controller.ts:1047",
-    "apps/gale-web/src/confirm/gate.ts:55",
-    "apps/gale-web/src/confirm/gate.ts:67",
-    "apps/gale-web/src/core/services.ts:300"
+    "apps/gale-web/src/App.tsx:545",
+    "apps/gale-web/src/confirm/controller.ts:701",
+    "apps/gale-web/src/confirm/controller.ts:701",
+    "apps/gale-web/src/confirm/controller.ts:1121",
+    "apps/gale-web/src/confirm/gate.ts:55"
    ],
    "id": "emcon",
    "note": "ACP 167 defines EMCON as selective control of emissions and 'Radio Silence' (PDF p.170) as all or certain radio equipment kept inoperative; the status strip says both, 'radio silence ON (EMCON)'.",
    "predecessor_context": "",
    "standard_basis": "ACP 167(I) Glossary of CE Terms, 'Emission Control (EMCON)', PDF p.102; not found in AM 6 Annexes B (and Sup 3), C, G, I, the Net Plan (SEP 2019 and 4 Jan 2021), the TTP 60 m or the Region 4 appendix (Annexes D and E not read)",
    "term": "EMCON",
-   "uses": 52
+   "uses": 54
   },
   {
    "first_uses": [
-    "apps/gale-web/src/App.tsx:472",
+    "apps/gale-web/src/App.tsx:545",
+    "apps/gale-web/src/confirm/controller.ts:655",
+    "apps/gale-web/src/confirm/controller.ts:655",
     "apps/gale-web/src/confirm/gate.ts:55",
-    "apps/gale-web/src/confirm/gate.ts:67",
-    "apps/gale-web/src/core/services.ts:300",
-    "apps/gale-web/src/frame/parts.tsx:388"
+    "apps/gale-web/src/confirm/gate.ts:67"
    ],
    "id": "radio-silence",
    "note": "",
    "predecessor_context": "",
    "standard_basis": "ACP 167(I) Glossary of CE Terms, 'Radio Silence', PDF p.170; not found in the AM 6 documents listed under EMCON",
    "term": "radio silence",
-   "uses": 52
+   "uses": 54
   },
   {
    "first_uses": [
@@ -1003,26 +1005,26 @@
   },
   {
    "first_uses": [
-    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:72",
     "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:73",
-    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:86",
+    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:74",
     "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:87",
-    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:187"
+    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:88",
+    "apps/gale-web/src/screens/bbs/BbsRoutes.tsx:188"
    ],
    "id": "ale",
    "note": "'Linked' is a defined state; the interface shows 'no link' for 'not in the linked state'.",
    "predecessor_context": "",
    "standard_basis": "MIL-STD-188-141B Appendix A, A.3.1 Terms (Available, Linking, Linked states; a scanning controller scans in the available state and stops when linking), PDF p.55",
    "term": "ALE and its states (available, linking, linked, scanning)",
-   "uses": 102
+   "uses": 104
   },
   {
    "first_uses": [
-    "apps/gale-web/src/screens/settings/Book.tsx:148",
-    "apps/gale-web/src/screens/settings/Book.tsx:208",
+    "apps/gale-web/src/screens/settings/Book.tsx:150",
     "apps/gale-web/src/screens/settings/Book.tsx:210",
-    "apps/gale-web/src/screens/settings/Book.tsx:217",
-    "apps/gale-web/src/confirm/controller.ts:538"
+    "apps/gale-web/src/screens/settings/Book.tsx:212",
+    "apps/gale-web/src/screens/settings/Book.tsx:219",
+    "apps/gale-web/src/confirm/controller.ts:575"
    ],
    "id": "lqa",
    "note": "",
@@ -1047,7 +1049,7 @@
    "first_uses": [
     "apps/gale-web/src/screens/radio/Calls.tsx:106",
     "apps/gale-web/src/screens/radio/Calls.tsx:136",
-    "apps/gale-web/src/screens/Main.tsx:213"
+    "apps/gale-web/src/screens/Main.tsx:214"
    ],
    "id": "amd",
    "note": "",
@@ -1106,7 +1108,7 @@
     "apps/gale-web/src/confirm/other-names.ts:119",
     "apps/gale-web/src/core/ale.ts:57",
     "apps/gale-web/src/core/emcon.ts:54",
-    "apps/gale-web/src/core/records.ts:57"
+    "apps/gale-web/src/core/records.ts:60"
    ],
    "id": "net",
    "note": "No AM 6 or ACP document read defines a 'net open / net due / next net' display.",
@@ -1141,7 +1143,7 @@
   },
   {
    "first_uses": [
-    "apps/gale-web/src/screens/settings/acts.ts:134"
+    "apps/gale-web/src/screens/settings/acts.ts:135"
    ],
    "id": "exercise",
    "note": "The interface says TRAINING and 'practice'; the standards say exercise.",
@@ -1169,7 +1171,7 @@
     "apps/gale-web/src/core/services.ts:212",
     "apps/gale-web/src/frame/parts.tsx:388",
     "apps/gale-web/src/screens.ts:159",
-    "apps/gale-web/src/frame/guards.ts:52",
+    "apps/gale-web/src/frame/guards.ts:60",
     "apps/gale-web/src/screens.ts:61"
    ],
    "id": "machine-mode",
@@ -1196,7 +1198,7 @@
   },
   {
    "first_uses": [
-    "apps/gale-web/lang/en/new/frame.json:236",
+    "apps/gale-web/lang/en/new/frame.json:239",
     "apps/gale-web/sheets/new/frame.json:26",
     "apps/gale-web/src/screens/msg/Reports.tsx:26",
     "apps/gale-web/src/screens/msg/Reports.tsx:27",
@@ -1348,5 +1350,5 @@
    "word": "Idle"
   }
  ],
- "strings": 4062
+ "strings": 4086
 }
