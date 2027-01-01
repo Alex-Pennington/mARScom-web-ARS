@@ -48,6 +48,8 @@ export interface ContactRow {
   /** Best SINAD in dB, or null. */
   sinad: number | null;
   score: unknown;
+  /** The service the station was heard in (heard_stations `service`), or ''. */
+  service: string;
 }
 
 /**
@@ -65,6 +67,7 @@ export function contactRows(heard: CoreReply | null, max = 10): ContactRow[] {
     rows.push({
       address: o.address, favourite: o.favourite === true, name: typeof o.name === 'string' ? o.name : '', last,
       score: o.best_signal_sinad_score,
+      service: typeof o.service === 'string' ? o.service : '',
       sinad: typeof o.best_sinad === 'number' && Number.isFinite(o.best_sinad) ? o.best_sinad : null,
     });
   }

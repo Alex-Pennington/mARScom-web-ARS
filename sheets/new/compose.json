@@ -123,6 +123,17 @@
       }
     },
     "main": {
+      "call-ask": {
+        "help": "Asks one question naming the station, the service, the channel and the text, then y. It keys the radio.",
+        "key": "Enter",
+        "label": "Ask to call"
+      },
+      "call-close": {
+        "help": "Close the box; nothing is asked.",
+        "key": "Escape",
+        "label": "Close",
+        "show": "Esc"
+      },
       "decode-close": {
         "help": "Close the decode's details.",
         "key": "Escape",
@@ -153,6 +164,22 @@
         "help": "Pick the previous row of the Received panel.",
         "key": "ArrowUp",
         "label": "Previous Received row"
+      },
+      "station-call": {
+        "help": "Call the picked station by 2G ALE, with a short text if you like. It opens a box for the text; nothing is sent until the question is answered with the keyboard y.",
+        "key": "C",
+        "label": "Call"
+      },
+      "station-down": {
+        "help": "Pick the next station you can hear.",
+        "key": "PageDown",
+        "label": "Pick a station",
+        "show": "PgUp/PgDn"
+      },
+      "station-up": {
+        "help": "Pick the station before it.",
+        "key": "PageUp",
+        "label": "Previous station"
       },
       "trim-off": {
         "key": "Alt+t",

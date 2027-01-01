@@ -85,7 +85,7 @@ Notes:
 
 | # | Key or typed | Screen (layer) | Read on screen | Standard |
 |---|---|---|---|---|
-| 1 | (no key)<br>power-on: the start screen; status strip, from the station controller's ale_calls (parts.tsx st-link): the one place that answers "linked"; MAIN's Call panel, from ale_calls (main/link.ts callRows) | MAIN (Operate) | st-link: "no link"<br>main-last-call: "Last call: none"<br>main-call: "[ Call ] from the Station book: F8, x, b, then l"<br>main-incoming: "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)" | MIL-STD-188-141B Appendix A, A.5.5.3.4 Acknowledgment, p. 130 (PDF 135): both stations enter the linked state and alert the operator<br>MIL-STD-188-141B Appendix A, A.5.5.3.5 Link termination, p. 131 (PDF 136): the link ends and the station returns to the available state |
+| 1 | (no key)<br>power-on: the start screen; status strip, from the station controller's ale_calls (parts.tsx st-link): the one place that answers "linked"; MAIN's Call panel, from ale_calls (main/link.ts callRows) | MAIN (Operate) | st-link: "no link"<br>main-last-call: "Last call: none"<br>main-call: "[ Call ] pick a station you can hear and press Call (Shift+C), or from the Station book: F8, x, b, then l"<br>main-incoming: "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)" | MIL-STD-188-141B Appendix A, A.5.5.3.4 Acknowledgment, p. 130 (PDF 135): both stations enter the linked state and alert the operator<br>MIL-STD-188-141B Appendix A, A.5.5.3.5 Link termination, p. 131 (PDF 136): the link ends and the station returns to the available state |
 
 Notes:
 

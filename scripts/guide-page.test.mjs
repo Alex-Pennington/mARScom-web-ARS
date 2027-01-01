@@ -40,11 +40,14 @@ const additions = {
 // A book entry whose call messages do not take says why (`book-not-messages`, `act.book.service-no-messages`).
 // The ALE call's short text (AMD) added its words: the key `book.pick-text` (m), the `book-ale-text` entries,
 // `ale.confirm-amd` and `ale.amd.unconfirmed`; no other entry changed.
+// Start's Call button added its words: the keys `main.station-down`, `main.station-up`, `main.station-call`,
+// `main.call-ask` and `main.call-close`, and the `main-station` and `main-call-box` entries. Two entries changed:
+// `main-contacts-title` (Stations you can hear) and `main-call-stage` (it names the Call button first).
 test('only the eight off-bar references differ from the pinned working sheets', () => {
   for (const [dir, digest] of Object.entries({
-    'sheets/new': '7851538ebe8562d7b4e94fe42143793b49fe1d4f8924751be71621b2d3523956',
-    'lang/en/new': 'a0bbab731f938d620c5e5f99d4a7b3d3105e1866959152819a6858a0050f29f3',
-    'lang/ste/new': 'a2407fb0d50b34c94de81bdaa5c5357775d0772dda89547ce8b3fc1cdf037eaa',
+    'sheets/new': '4bd7aed48b94991fcc56c3826304c55270c9c1743b24ef89320d72dd5a4a5dd9',
+    'lang/en/new': 'ceec3b550483377eb6de9cb805b9243387486390e18d27245bc4d83e87387a1f',
+    'lang/ste/new': '2c5a46a70643521bf608962dc7c6456fa480a2106d4e7379d53046d389a9b2e1',
   })) {
     const hash = createHash('sha256');
     for (const source of files(dir)) {

@@ -95,6 +95,14 @@
       }
     },
     "main": {
+      "call-ask": {
+        "help": "The core asks one question that names the station, the service, the channel and the text. Press y. This keys the radio.",
+        "label": "Ask to call"
+      },
+      "call-close": {
+        "help": "Close the box. The core asks nothing.",
+        "label": "Close"
+      },
       "decode-close": {
         "help": "Close the decode's details.",
         "label": "Close"
@@ -118,6 +126,18 @@
       "received-up": {
         "help": "Pick the previous row of the Received panel.",
         "label": "Previous Received row"
+      },
+      "station-call": {
+        "help": "Call the picked station by 2G ALE. You can add a short text. A box opens for the text. The station sends nothing until you answer the question with the y key.",
+        "label": "Call"
+      },
+      "station-down": {
+        "help": "Pick the next station you can hear.",
+        "label": "Pick a station"
+      },
+      "station-up": {
+        "help": "Pick the station before it.",
+        "label": "Previous station"
       },
       "trim-off": {
         "label": "Trim off"
@@ -401,7 +421,10 @@
     "main-ale-up.since": " since {time}",
     "main-ale-where": "on {channel} ({service})",
     "main-ale-why": ": {why}",
-    "main-call-stage": "from the Station book: F8, x, b, then l",
+    "main-call-box.text-label": "Short text with the call (AMD). It is optional. It can have {max} characters: capital letters, digits and common marks.",
+    "main-call-box.title": "Call {to} (Enter asks, Esc closes)",
+    "main-call-box.where-now": "In the {service} service, on the radio's channel as now. For another channel, call from the Station book.",
+    "main-call-stage": "pick a station you can hear and press Call (Shift+C), or from the Station book: F8, x, b, then l",
     "main-call-title": "Call",
     "main-contact-text": "{last}  {signal}",
     "main-contact.name": "  {name}",
@@ -409,7 +432,7 @@
     "main-contact.star": "* ",
     "main-contacts-none": "no stations heard",
     "main-contacts-none.reading": "wait for the stations heard...",
-    "main-contacts-title": "Contacts",
+    "main-contacts-title": "Stations you can hear",
     "main-contacts-title.sinad": " · SINAD/141B",
     "main-contacts-title.source": " ({source})",
     "main-decode-channel": "Channel: {value}",
@@ -471,6 +494,12 @@
     "main-services": "Services: ",
     "main-services.none": "none worked",
     "main-sinad-title": "SINAD {quality}",
+    "main-station.call-hint": "links by 2G ALE. You can add a short text of {max} characters.",
+    "main-station.call-up": "Call: not asked. A call to {to} is up or in progress. End it in the Station book (r) first.",
+    "main-station.hint": "Pick a station (PgUp, PgDn or a click), then Call (Shift+C).",
+    "main-station.no-service": "Call to {to}: not asked. This station sends in more than one service, or in none. Call it from the Station book.",
+    "main-station.pick-first": "Call: pick a station you can hear first (PgUp, PgDn or a click)",
+    "main-station.wait-read": "Call: not asked. The state of the last call is not read. Try again in a moment.",
     "main-title.operate": "Start",
     "main-title.station": "Start",
     "main-window": "window {window}/{windows}{state}{names}",

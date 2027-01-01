@@ -506,8 +506,8 @@
             },
             {
               "where": "main-call",
-              "expected": "from the Station book: F8, x, b, then l",
-              "shown": "[ Call ] from the Station book: F8, x, b, then l"
+              "expected": "pick a station you can hear and press Call (Shift+C), or from the Station book: F8, x, b, then l",
+              "shown": "[ Call ] pick a station you can hear and press Call (Shift+C), or from the Station book: F8, x, b, then l"
             },
             {
               "where": "main-incoming",

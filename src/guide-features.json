@@ -20,7 +20,7 @@
   {"pages": ["GUIDE", "START"], "table": "guide", "actions": ["up", "down"]},
   {"pages": ["GUIDE"], "table": "guide", "actions": ["back", "back-page", "close-editor", "edit", "end", "open", "page-down", "page-up", "put-back", "related", "save-page", "start", "top"]},
   {"pages": ["KEYS"], "table": "keys", "actions": ["accept", "accept-go", "again", "back", "check", "check-go", "install", "load", "open", "refuse", "remove", "tape-close", "tape-install", "tape-load", "tape-open", "tape-zeroize", "typing-close", "zeroize"]},
-  {"pages": ["MAIN"], "table": "main", "actions": ["decode-close", "decode-view", "guide", "received-down", "received-open", "received-up", "trim-off", "trim-on"]},
+  {"pages": ["MAIN"], "table": "main", "actions": ["call-ask", "call-close", "decode-close", "decode-view", "guide", "received-down", "received-open", "received-up", "station-call", "station-down", "station-up", "trim-off", "trim-on"]},
   {"pages": ["MSG-ACTIVITY"], "table": "msg-activity", "actions": ["back", "clearView", "down", "eventsOf", "first", "lastTab", "newest", "nextTab", "pageDown", "pageUp", "up"]},
   {"pages": ["MSG-INBOX"], "table": "msg-inbox", "actions": ["back", "doneProcessed", "export", "find", "gotItQsl", "gotItReceipt", "hideDelivered", "mineOnly", "new", "read", "reply", "showDone"]},
   {"pages": ["MSG-LIST", "MSG-INBOX", "MSG-PENDING", "MSG-VIEW"], "table": "msg-list", "actions": ["undo"]},
