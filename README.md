@@ -19,12 +19,40 @@ The browser kiosk is the operator interface. React renders the screens, TypeScri
 | [Operator tools](operator) | Compatibility overlay for terminal, CLI, tutorials, UI audits and tests. Paths are relative to the disposable station tree after staging. |
 | [Verification](verification) | Source comparison, bundle hashes, isolated host runner and [results](verification/RESULTS.md) |
 
+## The version to build against
+
+This front end builds against one tested version of the mARScom suite. [contract-pin.json](contract-pin.json) names it.
+
+| | Repository | Commit |
+| --- | --- | --- |
+| Suite version | [mARScom](https://github.com/Alex-Pennington/mARScom/tree/495d6b6b2aac39693c8adc2c61086a4046cfc9fc), candidate 12 | `495d6b6b2aac39693c8adc2c61086a4046cfc9fc` |
+| Contract | [mARScom-contracts](https://github.com/Alex-Pennington/mARScom-contracts/tree/839d7be813326afcd843313451bbc2e283789def) | `839d7be813326afcd843313451bbc2e283789def` |
+| Station programs | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps/tree/2f736c919c316416ea444131758dded96be08850) | `2f736c919c316416ea444131758dded96be08850` |
+| MARS front end | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web/tree/ea68ebd6abc346cdaca9f2ee0f917460a0282edc) | `ea68ebd6abc346cdaca9f2ee0f917460a0282edc` |
+
+Candidate 12 is the version that the [roadmap](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md) lists as tested. The index repository has no release tag for it yet, so go by the commit. The commits of the other programs are in station-pins.txt at the index commit.
+
+The contract is the interface between a front end and the station. It does not change under a front end: the screens here may differ from mARScom-web as much as they need to, and the contract stays the same. Check out mARScom-contracts at the commit above, beside this checkout, and run
+
+```sh
+npm run contract-pin:check -- ../mARScom-contracts
+```
+
+The check warns when src/core/core-api.json is not the pinned file, when the contracts checkout is at another commit, and when the guide pages here differ from the guide hashes of the contract. `npm run build` runs the same check and only warns. Add `--strict` to make a warning an error. To move to a later tested version, change contract-pin.json and this table in one commit, run the sync scripts below, and repeat the checks.
+
+State at this pin, checked 2027-01-01:
+
+- The operator API (src/core/core-api.json) is the pinned file. `npm run core-api:check` passes against the pinned contract.
+- The guide pages do not match. 36 of 47 pages in src/core/core-guide, and 36 of 47 in its ste directory, differ from the pinned guide hashes. They are the help text from candidate 11, where this repository left mARScom-web. `npm run core-guide:check -- ../mARScom-apps` fails against the pinned mARScom-apps for the same reason. The check warns about this until the pages are brought up with core-guide:sync.
+- src/confirm lacks two fixes that mARScom-web has at candidate 12 (the typed check takes a value with lower-case letters, and a refusal is shown whole). They are screen behaviour, not part of the contract.
+
 ## Local development
 
-Use Node 24, npm 11 and Python 3. Place mARScom-contracts, mARScom-apps, mARScom-station and mARScom-link beside this checkout. The simulator and link test helpers also accept absolute MARSCOM_STATION and MARSCOM_LINK paths. The production build uses only this checkout.
+Use Node 24, npm 11 and Python 3. Place mARScom-contracts, mARScom-apps, mARScom-station and mARScom-link beside this checkout, each at the commit that the version above pins. The simulator and link test helpers also accept absolute MARSCOM_STATION and MARSCOM_LINK paths. The production build uses only this checkout.
 
 ```sh
 npm ci
+npm run contract-pin:check -- ../mARScom-contracts
 npm run core-api:check -- ../mARScom-contracts
 npm run core-guide:check -- ../mARScom-apps
 node scripts/gen-testids.mjs check
