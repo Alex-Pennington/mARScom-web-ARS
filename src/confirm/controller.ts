@@ -592,6 +592,12 @@ export class Confirmer {
           this.d.say(t('confirm.refused', { refused, why: t('ale.follow-on.unconfirmed') }), true);
           return;
         }
+        // The short text: the core's summary names the text it holds, and the question shows that one.
+        if ((summary?.amd ?? '') !== (request.amd ?? '')) {
+          this.keyCancel(p.prepare_id);
+          this.d.say(t('confirm.refused', { refused, why: t('ale.amd.unconfirmed') }), true);
+          return;
+        }
         if ((request.lqa_poll && summary?.lqa_poll !== true) ||
             (request.lqa_select && summary?.lqa_select !== true)) {
           this.keyCancel(p.prepare_id);

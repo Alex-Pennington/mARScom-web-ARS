@@ -11,7 +11,7 @@ import { App } from '../../App';
 import { makeApi } from '../../core/api';
 import { StubCore, StubTransport } from '../../core/stub';
 import { Confirmer, type ConfirmSpec } from '../../confirm/controller';
-import { aleAddress, aleResult, aleView, answerLine, callLine, earlyUnbounded, liveCall, lqaText, noReplyStart } from '../../core/ale';
+import { AMD_MAX, aleAddress, aleResult, amdOk, amdText, aleView, answerLine, callLine, earlyUnbounded, liveCall, lqaText, noReplyStart } from '../../core/ale';
 import { t, textIdOf } from '../../sheet';
 import { STUB_EARLY_MS, STUB_REPLY_MS, STUB_TWR_MS } from '../../core/stub-ale';
 import { forgetRemembered } from '../msg/MsgList';
@@ -259,6 +259,87 @@ describe('the ALE call: prepared before its question, placed only by the keyboar
     expect(r.notes.at(-1)).toContain('The core did not confirm the selected follow-on role.');
   });
 
+  it('a short text (AMD) goes in the prepare, shows in the question as the core holds it, and rides the claim after the y', async () => {
+    const r = rig();
+    const spec = aleCallSpec(PEER, () => 'ARS', () => undefined, '', {}, 'are you on for the net tonight');
+    expect(spec).toMatchObject({ ale: { to: 'STAB1', amd: 'ARE YOU ON FOR THE NET TONIGHT' } });
+    r.ask(spec as ConfirmSpec);
+    await r.asked();
+    const q = r.c.open!;
+    expect(r.core.calls.find((x) => x.cmd === 'ale_call_prepare')?.amd).toBe('ARE YOU ON FOR THE NET TONIGHT');
+    expect(q.lines).toContain(sheetText('ale.confirm-amd', { text: 'ARE YOU ON FOR THE NET TONIGHT' }));
+    expect(r.core.ale.sent).toEqual([]);
+    await r.c.yes(q);
+    expect(r.core.ale.sent).toEqual([{ cmd: 'claim', owner: 'core', service: 'amateur', kind: 'operator', to: 'STAB1', channel: 'PRAC-HFL-2', amd: 'ARE YOU ON FOR THE NET TONIGHT' }]);
+  });
+
+  it('the short text: capitals as typed; 91 characters or a wrong character is refused before any question; no text sends no amd; none with a poll or a follow-on', async () => {
+    expect(amdText('hello, tom')).toBe('HELLO, TOM');
+    expect(amdOk('X'.repeat(AMD_MAX))).toBe(true);
+    expect((aleCallSpec(PEER, String, () => {}, '', {}, '   ') as ConfirmSpec).ale).not.toHaveProperty('amd');
+    expect((aleCallSpec(PEER, String, () => {}) as ConfirmSpec).ale).not.toHaveProperty('amd');
+    expect(aleCallSpec(PEER, String, () => {}, '', { lqaSelect: true }, 'QSL')).toMatchObject({ ale: { amd: 'QSL', lqa_select: true } });
+    for (const option of [{ followOn: 'voice' as const }, { lqaPoll: true }])
+      expect(aleCallSpec(PEER, String, () => {}, 'PRAC-HFL-2', option, 'QSL')).toBe(sheetText('book-ale-text.not-with'));
+    const r = rig();
+    for (const bad of ['X'.repeat(AMD_MAX + 1), 'TILDE ~', 'BRACE {', 'LINE\nTWO', 'CAF\u00c9']) {
+      const spec = aleCallSpec(PEER, String, () => {}, '', {}, bad);
+      expect(spec).toBe(sheetText('book-ale-text.bad', { n: bad.length, max: AMD_MAX }));
+    }
+    // The core's own rule is the same one: the practice core refuses what the screen would refuse.
+    expect((await r.api.ale_call_prepare({ service: 'amateur', to: 'STAB1', amd: 'X'.repeat(AMD_MAX + 1) })).ok).toBe(false);
+    expect((await r.api.ale_call_prepare({ service: 'amateur', to: 'STAB1', amd: 'small' })).ok).toBe(false);
+    expect(r.core.ale.sent).toEqual([]);
+  });
+
+  it('with a short text: EMCON gives no call; n and Escape cancel it; two asks make one call', async () => {
+    const e = rig();
+    e.core.emcon = true;
+    e.ask(aleCallSpec(PEER, () => 'ARS', () => undefined, '', {}, 'QSL') as ConfirmSpec);
+    await e.asked();
+    expect(e.c.open).toBeNull();
+    expect(e.notes.at(-1)).toContain('EMCON is on');
+    expect(e.core.ale.sent).toEqual([]);
+
+    for (const close of ['no', 'cancel'] as const) {
+      const r = rig();
+      r.ask(aleCallSpec(PEER, () => 'ARS', () => undefined, '', {}, 'QSL') as ConfirmSpec);
+      await r.asked();
+      if (close === 'no') r.c.no(); else r.c.cancel('Escape');
+      await waitFor(() => expect(r.ops()).toEqual(['ale_call_prepare', 'ale_call_cancel']));
+      expect(r.core.ale.sent).toEqual([]);
+    }
+
+    const d = rig();
+    const spec = aleCallSpec(PEER, () => 'ARS', () => undefined, '', {}, 'QSL') as ConfirmSpec;
+    await Promise.all([d.c.ask(spec), d.c.ask(spec)]);
+    expect(d.ops()).toEqual(['ale_call_prepare']);
+    const q = d.c.open!;
+    await Promise.all([d.c.yes(q), d.c.yes(q)]);
+    expect(d.core.ale.sent).toHaveLength(1);
+    expect(d.core.ale.sent[0]).toMatchObject({ to: 'STAB1', amd: 'QSL' });
+  });
+
+  it('cancels the dialog when the core does not hold the text that was asked', async () => {
+    for (const held of [undefined, 'OTHER TEXT']) {
+      const r = rig();
+      const handle = r.core.handle.bind(r.core);
+      r.core.handle = (request) => {
+        const reply = handle(request);
+        if (request.cmd !== 'ale_call_prepare') return reply;
+        const confirm = { ...(reply.confirm as Record<string, unknown>) };
+        if (held === undefined) delete confirm.amd; else confirm.amd = held;
+        return { ...reply, confirm };
+      };
+      r.ask(aleCallSpec(PEER, () => 'ARS', () => undefined, '', {}, 'QSL') as ConfirmSpec);
+      await r.asked();
+      expect(r.c.open).toBeNull();
+      await waitFor(() => expect(r.ops()).toEqual(['ale_call_prepare', 'ale_call_cancel']));
+      expect(r.core.ale.sent).toEqual([]);
+      expect(r.notes.at(-1)).toContain(sheetText('ale.amd.unconfirmed'));
+    }
+  });
+
   it('the pick (BOOK picks the channel; MIL-STD-188-141B A.5.5.2.3): a channel of the service goes in the y and the claim; another is refused', async () => {
     const r = rig();
     expect((await r.api.channel_put({ name: 'PRAC-HFL-3', service: 'amateur' })).ok).toBe(true);
@@ -430,6 +511,28 @@ describe('BOOK on the screen', () => {
     fireEvent.keyDown(window, { key: 'Enter' });
     await waitFor(() => expect(screen.getByTestId('confirm').textContent).toContain('Data follow-on'));
     expect(core.calls.filter((x) => x.cmd === 'ale_call_prepare').at(-1)?.follow_on).toBe('data');
+    expect(core.ale.sent).toEqual([]);
+  });
+
+  it('m in the pick: type a short text, see it before the y, and the y sends it with the call', async () => {
+    const core = new StubCore();
+    book(core);
+    await waitFor(() => expect(screen.getByTestId('book').textContent).toContain(PEER.name));
+    await waitFor(() => expect(screen.getByTestId('book-ale-control').textContent).toContain('ALE link control:'));
+    fireEvent.click(screen.getByText('PEER STATION'));
+    fireEvent.keyDown(window, { key: 'l' });
+    await screen.findByTestId('book-ale-pick');
+    expect(screen.getByTestId('book-ale-text-none').textContent).toBe(sheetText('book-ale-text.none', { max: AMD_MAX }));
+    fireEvent.keyDown(window, { key: 'm' });
+    const input = await screen.findByTestId('book-text');
+    fireEvent.change(input, { target: { value: 'are you on for the net tonight' } });
+    expect(screen.getByTestId('book-text-count').textContent).toBe(sheetText('book-ale-text.count', { n: 30, max: AMD_MAX }));
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(screen.getByTestId('book-ale-text').textContent).toBe(sheetText('book-ale-text.with', { text: 'ARE YOU ON FOR THE NET TONIGHT' }));
+    expect(core.calls.some((x) => x.cmd === 'ale_call_prepare')).toBe(false);
+    fireEvent.keyDown(window, { key: 'Enter' });
+    await waitFor(() => expect(screen.getByTestId('confirm').textContent).toContain(sheetText('ale.confirm-amd', { text: 'ARE YOU ON FOR THE NET TONIGHT' })));
+    expect(core.calls.filter((x) => x.cmd === 'ale_call_prepare').at(-1)?.amd).toBe('ARE YOU ON FOR THE NET TONIGHT');
     expect(core.ale.sent).toEqual([]);
   });
 

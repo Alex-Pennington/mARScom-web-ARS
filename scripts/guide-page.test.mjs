@@ -38,11 +38,13 @@ const additions = {
 // The first start's call help says the rule of a new call (mARScom-apps#57); no other entry changed.
 // The GUIDE topic keys show as Left and Right, the names on the keyboard; no words changed.
 // A book entry whose call messages do not take says why (`book-not-messages`, `act.book.service-no-messages`).
+// The ALE call's short text (AMD) added its words: the key `book.pick-text` (m), the `book-ale-text` entries,
+// `ale.confirm-amd` and `ale.amd.unconfirmed`; no other entry changed.
 test('only the eight off-bar references differ from the pinned working sheets', () => {
   for (const [dir, digest] of Object.entries({
-    'sheets/new': '1b72b0771e9159dd94763e3197bd966c6236024d8e887fd61885997f6d3f58e9',
-    'lang/en/new': '4526070a2cc36e323fa407ffc5ef49318585240774faa1070df2def636f45192',
-    'lang/ste/new': 'f6b6eebb52ea6afec7b98ab2f8fa6ca7b1d1e7fbcccbd5519f4cf907598d7af6',
+    'sheets/new': '7851538ebe8562d7b4e94fe42143793b49fe1d4f8924751be71621b2d3523956',
+    'lang/en/new': 'a0bbab731f938d620c5e5f99d4a7b3d3105e1866959152819a6858a0050f29f3',
+    'lang/ste/new': 'a2407fb0d50b34c94de81bdaa5c5357775d0772dda89547ce8b3fc1cdf037eaa',
   })) {
     const hash = createHash('sha256');
     for (const source of files(dir)) {
