@@ -52,6 +52,8 @@ export interface ContactRow {
   service: string;
   /** The channel it was last heard on (heard_stations `last_channel`: a label, never a frequency), or ''. */
   channel: string;
+  /** How many times it was heard in the last 24 hours (heard_stations `heard_24h`), or null. */
+  heard24: number | null;
 }
 
 /**
@@ -69,7 +71,7 @@ export function contactRows(heard: CoreReply | null, max = 10): ContactRow[] {
     rows.push({
       address: o.address, favourite: o.favourite === true, name: typeof o.name === 'string' ? o.name : '', last,
       score: o.best_signal_sinad_score,
-      service: typeof o.service === 'string' ? o.service : '', channel: typeof o.last_channel === 'string' ? o.last_channel : '',
+      service: typeof o.service === 'string' ? o.service : '', channel: typeof o.last_channel === 'string' ? o.last_channel : '', heard24: typeof o.heard_24h === 'number' && Number.isFinite(o.heard_24h) ? o.heard_24h : null,
       sinad: typeof o.best_sinad === 'number' && Number.isFinite(o.best_sinad) ? o.best_sinad : null,
     });
   }

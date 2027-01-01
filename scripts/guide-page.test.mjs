@@ -45,9 +45,9 @@ const additions = {
 // `main-contacts-title` (Stations you can hear) and `main-call-stage` (it names the Call button first).
 test('only the eight off-bar references differ from the pinned working sheets', () => {
   for (const [dir, digest] of Object.entries({
-    'sheets/new': '4bd7aed48b94991fcc56c3826304c55270c9c1743b24ef89320d72dd5a4a5dd9',
-    'lang/en/new': '65b905aa36695b1f9c8ee6d467709eba71a803b314f744547d354a4a28724b3e',
-    'lang/ste/new': '3ef58840913c1c1be1c3b31a7438ff7428502abc946c838bca96070cdcbfe173',
+    'sheets/new': 'b7a043fd185868fac99a08dd7f9631fa587cd09a898905f62c799a3c43765293',
+    'lang/en/new': '1d7bb8294d0b7c3a65c2587ecd9e9b59f90fcd7888dad143b070f729fb4cdd75',
+    'lang/ste/new': '48d5e88be982cd696720f4283c17d6b12e3c966947ce7a99e253d859826c3fe4',
   })) {
     const hash = createHash('sha256');
     for (const source of files(dir)) {

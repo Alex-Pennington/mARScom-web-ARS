@@ -1292,3 +1292,9 @@ select.input option {
   background: color-mix(in srgb, var(--amber) 80%, white);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 70%, black);
 }
+
+/* The ham Start (screens/main/HamStart.tsx) shows no menu rail and no strip of readings: they stay in the page,
+   not shown, so the frame is one frame and Station setup (F8) shows them again. */
+.frame [hidden] {
+  display: none !important;
+}

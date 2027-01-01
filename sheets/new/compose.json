@@ -149,6 +149,22 @@
         "key": "?",
         "label": "Guide"
       },
+      "ham-call": {
+        "help": "Call the picked station by 2G ALE, with a short text if you like. It opens a box for the text; nothing is sent until the question is answered with the keyboard y.",
+        "key": "Enter",
+        "label": "Call"
+      },
+      "ham-down": {
+        "help": "Pick the next station you can hear.",
+        "key": "ArrowDown",
+        "label": "Pick a station",
+        "show": "Up/Down"
+      },
+      "ham-up": {
+        "help": "Pick the station before it.",
+        "key": "ArrowUp",
+        "label": "Previous station"
+      },
       "received-down": {
         "help": "Pick the next row of the Received panel.",
         "key": "ArrowDown",

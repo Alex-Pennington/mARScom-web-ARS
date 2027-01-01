@@ -5,7 +5,7 @@
 // and no grant comes back. tools/emcon_leg.py walks the same keys on each station in choice 6; tools/agent_walk.py
 // t1 --emcon walks them on the real core first.
 import { expect, test } from '@playwright/test';
-import { openByRail, openStub, releaseEmcon, stubCalls, yes } from './helpers';
+import { openByRail, openStub, releaseEmcon, stationStart, stubCalls, yes } from './helpers';
 import { expectEntry, expectHolds, words } from './sheet';
 
 const help = (page: import('@playwright/test').Page) => page.getByTestId('help-line');
@@ -137,6 +137,8 @@ for (const row of ['en', 'ste']) {
 for (const row of ['en', 'ste']) {
   test(`a start of the station (new:${row}): EMCON is on and says why, nothing opens; F11 shows what waits; n, Esc and a click keep it on; changed facts are asked again`, async ({ page }) => {
     await openStub(page, `&profile=new&lang=${row}`, 'as-started');
+    // The strip is on the station's own Start (Station setup, F8); the ham Start says it in its own words (ars-ham-start.spec.ts).
+    await stationStart(page);
     const strip = page.getByTestId('st-emcon');
     const emcon = () => page.evaluate(() => (window as unknown as Stub).__galeStub.core.status().emcon);
     await expect(strip).toHaveAttribute('data-text-id', 'strip.emcon-on-restart');

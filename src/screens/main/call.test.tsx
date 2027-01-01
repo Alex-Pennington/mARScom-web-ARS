@@ -39,7 +39,7 @@ async function openBox() {
 describe('Start: call a station you can hear, with a short text', () => {
   it('nothing picked: a hint, and Call says to pick first; a click picks too', async () => {
     const core = await start();
-    expect(screen.getByTestId('main-station-hint').textContent).toBe(t('main-station.hint'));
+    expect(screen.getByTestId('main-station-hint').textContent).toBe(t('ham-station.hint'));
     fireEvent.keyDown(window, { key: 'C', shiftKey: true });
     expect(screen.queryByTestId('main-call-box')).toBeNull();
     const rows = screen.getAllByTestId('contact');
@@ -200,6 +200,62 @@ describe('Start: call a station you can hear, with a short text', () => {
     await screen.findByTestId('confirm');
     expect(prepares(plain)[0]).not.toHaveProperty('channel');
     expect(prepares(plain)[0]).not.toHaveProperty('lqa_select');
+  });
+
+  it('the ham Start: no menu, readings or screen code on show; Up, Down and Enter work it; F8 gives the station\'s own Start', async () => {
+    await start();
+    for (const id of ['rail', 'status-strip', 'screen-id', 'layer']) expect(screen.getByTestId(id).hidden, id).toBe(true);
+    for (const id of ['main-rx', 'main-signal', 'main-hint-operate', 'head-keys']) expect(screen.queryByTestId(id), id).toBeNull();
+    expect(Array.from(screen.getByTestId('fkey-bar').querySelectorAll('button')).map((b) => b.getAttribute('data-testid'))).toEqual(['fkey-F1', 'fkey-F8', 'fkey-F11']);
+    expect(screen.getByTestId('help-line').textContent).toBe(t('ham-start.help'));
+    expect(screen.getByTestId('main-contacts-title').textContent).toBe(t('main-contacts-title'));
+    expect(screen.getByTestId('main-received-title').textContent).toBe(t('ham-came.title'));
+    const rows = screen.getAllByTestId('contact');
+    fireEvent.keyDown(window, { key: 'ArrowDown' });
+    fireEvent.keyDown(window, { key: 'ArrowDown' });
+    expect(screen.getByTestId('main-station-picked').textContent).toBe(rows[1].getAttribute('data-id'));
+    fireEvent.keyDown(window, { key: 'ArrowUp' });
+    expect(screen.getByTestId('main-station-picked').textContent).toBe(rows[0].getAttribute('data-id'));
+    fireEvent.keyDown(window, { key: 'Enter' });
+    await screen.findByTestId('main-call-box');
+    fireEvent.click(screen.getByTestId('main-call-close'));
+    expect(screen.queryByTestId('main-call-box')).toBeNull();
+    fireEvent.keyDown(window, { key: 'F8' });
+    await waitFor(() => expect(screen.getByTestId('rail').hidden).toBe(false));
+    for (const id of ['status-strip', 'screen-id', 'layer']) expect(screen.getByTestId(id).hidden, id).toBe(false);
+    expect(screen.getByTestId('main-rx')).toBeTruthy();
+    expect(screen.getByTestId('main-signal')).toBeTruthy();
+    expect(screen.queryByTestId('ham-stations')).toBeNull();
+  });
+
+  it('what the operator needs to transmit safely stays on show: radio silence, the transmit state, a call coming in', async () => {
+    const core = new StubCore();
+    core.emcon = true;
+    core.radio.practice();
+    render(<App transport={new StubTransport(core, 0)} initial={{ screen: 'MAIN' }} />);
+    await waitFor(() => expect(screen.getByTestId('ham-silence').textContent).toMatch(/^Radio silence is ON/));
+    expect(screen.getByTestId('ham-now-silence').textContent).toBe(t('ham-now.silence-on'));
+    expect(screen.getByTestId('tx-indicator')).toBeTruthy();
+    expect(screen.getByTestId('main-tx-indicator').getAttribute('data-state')).toBe(screen.getByTestId('tx-indicator').getAttribute('data-state'));
+    // The practice core has a call to this station coming in.
+    await waitFor(() => expect(screen.getByTestId('state-word').getAttribute('data-state')).toBe('Incoming'));
+    expect(screen.getByTestId('main-incoming').querySelector('[data-row="inc-call"]')?.textContent).toBe(t('inc-call', { caller: 'AAM492', to: 'AAM491' }));
+    cleanup();
+    const off = await start();
+    expect(screen.queryByTestId('ham-silence')).toBeNull();
+    expect(screen.getByTestId('ham-now-silence').textContent).toBe(t('ham-now.silence-off'));
+    expect(prepares(off)).toEqual([]);
+  });
+
+  it('the header shows the ham\'s own call in an amateur-only station, and the station\'s call otherwise', async () => {
+    const core = new StubCore();
+    core.radio.worked = new Set(['amateur']);
+    core.radio.calls.amateur = ['QQ9AAA1'];
+    await start(core);
+    await waitFor(() => expect(screen.getByTestId('station').textContent).toBe('QQ9AAA1'));
+    cleanup();
+    await start();
+    expect(screen.getByTestId('station').textContent).toBe('AAM491');
   });
 
   it('EMCON on: the core refuses, no question opens and nothing is sent', async () => {

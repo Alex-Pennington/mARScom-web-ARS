@@ -42,7 +42,7 @@ function stub(): StubCore {
 }
 function setup(initial: Partial<FrameState> = {}, core = stub(), latencyMs = 0) {
   const t = new StubTransport(core, latencyMs);
-  render(<App transport={t} initial={{ screen: 'MAIN', ...initial }} />);
+  render(<App transport={t} initial={{ screen: 'MAIN', layer: 'station', ...initial }} />);
   return { core, t };
 }
 const key = (k: string, extra: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...extra });
@@ -138,7 +138,7 @@ describe('rx.ts: the words and the colours', () => {
 
 describe('RX LOG', () => {
   it('y opens it from the Station layer only, titled "Modem receive log (RX LOG)"', () => {
-    setup();
+    setup({ layer: 'operate' });
     key('y');
     expect(id()).toBe('MAIN');
     expect(help()).toBe(sheetText('note.station-only', { what: screenDef('RX-LOG').label }));

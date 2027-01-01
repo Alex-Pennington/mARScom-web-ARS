@@ -19,7 +19,7 @@ afterEach(() => {
 });
 
 function setup(initial: Partial<FrameState>, core = new StubCore()) {
-  render(<App transport={new StubTransport(core, 0)} initial={{ screen: 'MAIN', ...initial }} />);
+  render(<App transport={new StubTransport(core, 0)} initial={{ screen: 'MAIN', layer: 'station', ...initial }} />);
   return core;
 }
 const rowsOf = (testid: string) => screen.queryAllByTestId(new RegExp(`^${testid}-row-\\d+$`));

@@ -8,7 +8,7 @@ const id = (page: Page) => page.getByTestId('screen-id');
 
 test('the list says what a real key does: letters, a field, a question and its y', async ({ page }) => {
   await page.goto('/?stub=1');
-  await expect(page.getByTestId('st-core')).toBeVisible();
+  await expect(page.getByTestId('st-core')).toBeAttached(); // out of sight on the ham Start
   const list = page.getByTestId('key-list');
   await expect(list).toHaveAttribute('data-screen-id', 'MAIN');
   await expect(row(page, 'm')).toHaveAttribute('data-key-id', 'screens.MSG-INBOX');

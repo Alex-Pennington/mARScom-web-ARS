@@ -3,7 +3,7 @@
 // with the store expected; c and p are one question each, answered only by a trusted keyboard y.
 // Modem decodes show every byte, and no screen says UNVERIFIED (Alex 2026-11-26). No frequency appears anywhere.
 import { expect, test, type Page } from '@playwright/test';
-import { expectFrame, openStub, yes, openByRail } from './helpers';
+import { expectFrame, openStub, stationStart, yes, openByRail } from './helpers';
 import { CHANGING } from '../src/core/calls';
 import { expectEntry, expectEntryLike, expectHolds, format, literal, pattern, tail, words } from './sheet';
 
@@ -103,6 +103,7 @@ test('HEALTH and CAPTURES: read only; a recording\'s file name is never drawn; F
 for (const method of ['keyboard', 'click'] as const) {
   test(`MAIN opens a decode from Received by ${method}`, async ({ page }) => {
     await openStub(page, '&decodes=1');
+    await stationStart(page); // the station's own Start; the ham Start lists what came in in plain words
     const row = page.getByTestId('main-received').locator('[data-id="DEC-0a1b2c3d4e5f"]');
     await expect(row).toContainText(pattern('main-received-heard', { time: /\d\d:\d\d/, waveform: '110A', channel: 'PRAC-A', size: '50 bytes' }));
     if (method === 'keyboard') {

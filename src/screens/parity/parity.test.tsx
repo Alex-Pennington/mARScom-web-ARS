@@ -34,7 +34,7 @@ function stub(): StubCore {
 }
 function setup(initial: Partial<FrameState> = {}, core = stub()) {
   const t = new StubTransport(core, 0);
-  render(<App transport={t} initial={{ screen: 'MAIN', ...initial }} />);
+  render(<App transport={t} initial={{ screen: 'MAIN', layer: 'station', ...initial }} />);
   return { core, t };
 }
 const key = (k: string, extra: Partial<KeyboardEventInit> = {}) => fireEvent.keyDown(window, { key: k, ...extra });
@@ -196,7 +196,8 @@ describe('the start screen and the frame, in the App', () => {
     expect(changes(core)).toEqual([]);
   });
   it('MAIN: the Call panel sits under Contacts, inactive, no call in progress (#11), in both layers', async () => {
-    for (const layer of ['operate', 'station'] as const) {
+    // The station's own Start is Station setup's; the Operate layer's Start is the ham Start (main/call.test.tsx).
+    for (const layer of ['station'] as const) {
       const { core } = setup({ layer });
       await waitFor(() => expect(screen.getByTestId('main-call')).toBeTruthy());
       const contacts = screen.getByTestId('main-contacts');
@@ -228,7 +229,7 @@ describe('the start screen and the frame, in the App', () => {
     expect(screen.getByTestId('inc-noradio').textContent).toBe('No radio - no RSP2 on USB');
   });
   it('n opens DETAILS from the start screen in either layer, and a click on the state word does too', async () => {
-    const { core } = setup();
+    const { core } = setup({ layer: 'operate' });
     key('n');
     expect(id()).toBe('DETAILS');
     await waitFor(() => expect(screen.getByTestId('details-clock').textContent).toMatch(/set by WWV/));

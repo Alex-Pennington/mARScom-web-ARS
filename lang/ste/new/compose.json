@@ -115,6 +115,18 @@
         "help": "The guide page for this screen.",
         "label": "Guide"
       },
+      "ham-call": {
+        "help": "Call the picked station by 2G ALE. You can add a short text. A box opens for the text. The station sends nothing until you answer the question with the y key.",
+        "label": "Call"
+      },
+      "ham-down": {
+        "help": "Pick the next station you can hear.",
+        "label": "Pick a station"
+      },
+      "ham-up": {
+        "help": "Pick the station before it.",
+        "label": "Previous station"
+      },
       "received-down": {
         "help": "Pick the next row of the Received panel.",
         "label": "Pick a Received row"
@@ -394,6 +406,32 @@
     "f-transport-arq": "Need 5066 ARQ",
     "f-transport-auto": "Automatic (ARQ if linked)",
     "f-transport-non-arq": "Non-ARQ",
+    "ham-came.kind-amd": "TEXT IN A CALL",
+    "ham-came.kind-decode": "HEARD",
+    "ham-came.kind-msg": "MESSAGE",
+    "ham-came.none": "Nothing has come in yet.",
+    "ham-came.title": "Came in",
+    "ham-now.setup": "The menu of the station, the lines of the radio and the readings are in Station setup (F8).",
+    "ham-now.silence-off": "Radio silence is off: a call can be sent after your y.",
+    "ham-now.silence-on": "Radio silence is ON: nothing is sent.",
+    "ham-now.title": "This station right now",
+    "ham-now.tx": "Transmitter:",
+    "ham-silence": "Radio silence is ON (EMCON). This station sends nothing. F11 turns it off.",
+    "ham-silence.restart": "Radio silence is ON (EMCON). It comes on at each start. This station sends nothing. F11 turns it off.",
+    "ham-station.heard": "{name}Heard {ago}, {signal}.",
+    "ham-station.heard-on": "{name}Heard {ago} on {channel}, {signal}.",
+    "ham-station.hint": "Pick a station that you can hear (Up, Down or a click). Then press Call.",
+    "ham-station.name": "{name}. ",
+    "ham-station.straight": "Straight to this station. No network to set up.",
+    "ham-stations.count": "{n}",
+    "ham-stations.head-call": "Call sign",
+    "ham-stations.head-channel": "Channel",
+    "ham-stations.head-count": "Heard in 24 h",
+    "ham-stations.head-last": "Last heard",
+    "ham-stations.head-signal": "Signal",
+    "ham-stations.not-heard": "not heard yet",
+    "ham-stations.note": "The station keeps this list while it scans. You do not have to be here.",
+    "ham-stations.signal": "{sinad}/30",
     "inc-call": "INCOMING CALL  {caller} -> {to}",
     "inc-call.answer": "Answer and Decline: not available. The station answers by itself while ALE answers is on (SETTINGS, a)",
     "inc-call.this-station": "this station",

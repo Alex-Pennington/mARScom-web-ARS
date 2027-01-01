@@ -4,7 +4,7 @@
 // CAPTURES playback through the browser's own audio. No frequency appears anywhere, and nothing
 // keys a transmitter: the stub's route is gale-tx WAV files.
 import { expect, test, type Page } from '@playwright/test';
-import { expectFrame, openStub, stubCalls, yes } from './helpers';
+import { expectFrame, openStub, stationStart, stubCalls, yes } from './helpers';
 import { expectEntry, expectEntryLike, expectHolds, format, lead, pattern, upTo, words } from './sheet';
 
 /** The SINAD reading as the signal strip and its title show it (radio/common.ts), score "?" or unknown. */
@@ -30,6 +30,7 @@ const id = (page: Page) => page.getByTestId('screen-id');
 
 test('the start screen: INCOMING, the call with SINAD and name, AMD in Received, the log line, CH SINAD SYNC, the strip', async ({ page }) => {
   await openStub(page);
+  await stationStart(page); // the station's own Start; the Operate layer's is the ham Start
   await expect(page.getByTestId('state-word')).toHaveAttribute('data-state', 'Incoming');
   await expect(page.getByTestId('state-word')).toHaveAttribute('data-text-id', 'state-word');
   await expectEntry(page.getByTestId('inc-call'), 'inc-call', { caller: 'AAM492', to: 'AAM491' });
@@ -63,6 +64,7 @@ test('the start screen: INCOMING, the call with SINAD and name, AMD in Received,
 
 test('MAIN shows an unavailable score in the same signal-strip slot', async ({ page }) => {
   await openStub(page);
+  await stationStart(page);
   const sinad = page.getByTestId('sig-sinad');
   await expectEntry(sinad, 'sig-sinad', { quality: compact('16.0', 24) });
   await core(page, () => {

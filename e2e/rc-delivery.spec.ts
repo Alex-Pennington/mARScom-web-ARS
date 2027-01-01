@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test';
-import { expectFrame, openStub } from './helpers';
+import { expectFrame, openStub, stationStart } from './helpers';
 import { words } from './sheet';
 
 test('Inbox, Pending, Search and View distinguish forwarding, station receipt and addressee delivery', async ({ page }) => {
   await openStub(page);
   await expectFrame(page);
+  await stationStart(page); // the signal strip is on the station's own Start
   await expect(page.getByTestId('main-signal')).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('F8');
+  await expect(page.getByTestId('layer')).toHaveAttribute('data-text-id', 'layer.operate');
 
   await page.evaluate(() => {
     const { core } = (window as unknown as { __galeStub: { core: { inbox: Record<string, unknown>[] } } }).__galeStub;

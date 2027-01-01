@@ -28,7 +28,7 @@ afterEach(() => {
 
 function setup(initial: Partial<FrameState> = {}, core = new StubCore()) {
   const transport = new StubTransport(core, 0);
-  render(<App transport={transport} initial={{ screen: 'MAIN', ...initial }} />);
+  render(<App transport={transport} initial={{ screen: 'MAIN', layer: 'station', ...initial }} />);
   return { core, transport };
 }
 const key = (k: string) => fireEvent.keyDown(window, { key: k });

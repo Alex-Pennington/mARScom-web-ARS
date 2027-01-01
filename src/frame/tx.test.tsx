@@ -68,7 +68,7 @@ describe('TxWatch', () => {
 describe('the indicator in the App', () => {
   const setup = (core = new StubCore()) => {
     const t = new StubTransport(core, 0);
-    render(<App transport={t} initial={{ screen: 'MAIN' }} />);
+    render(<App transport={t} initial={{ screen: 'MAIN', layer: 'station' }} />);
     return { core, t };
   };
   const shows = async (state: string) => {
