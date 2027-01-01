@@ -1,0 +1,22 @@
+{
+  "candidate": 12,
+  "tested": true,
+  "tag": null,
+  "index": {
+    "repo": "Alex-Pennington/mARScom",
+    "commit": "495d6b6b2aac39693c8adc2c61086a4046cfc9fc"
+  },
+  "contracts": {
+    "repo": "Alex-Pennington/mARScom-contracts",
+    "commit": "839d7be813326afcd843313451bbc2e283789def",
+    "core_api_sha256": "06227fe78aa24800bfd6f4c77789fc0de1a47b8a7a36a7912f4047f0d986ae37"
+  },
+  "apps": {
+    "repo": "Alex-Pennington/mARScom-apps",
+    "commit": "2f736c919c316416ea444131758dded96be08850"
+  },
+  "web": {
+    "repo": "Alex-Pennington/mARScom-web",
+    "commit": "ea68ebd6abc346cdaca9f2ee0f917460a0282edc"
+  }
+}
