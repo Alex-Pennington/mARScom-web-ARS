@@ -1,5 +1,6 @@
 {
  "operate MAIN": [
+  "‹brand›",
   "MAIN",
   "‹screen-MAIN›",
   "‹layer.operate›",
@@ -155,6 +156,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MAIN": [
+  "‹brand›",
   "MAIN",
   "‹screen-MAIN›",
   "‹layer.station›",
@@ -390,6 +392,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-INBOX": [
+  "‹brand›",
   "MSG-INBOX",
   "‹screen-MSG-INBOX›",
   "‹layer.operate›",
@@ -498,6 +501,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-INBOX": [
+  "‹brand›",
   "MSG-INBOX",
   "‹screen-MSG-INBOX›",
   "‹layer.station›",
@@ -614,6 +618,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-VIEW": [
+  "‹brand›",
   "MSG-VIEW",
   "‹screen-MSG-VIEW›",
   "‹layer.operate›",
@@ -691,6 +696,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-VIEW": [
+  "‹brand›",
   "MSG-VIEW",
   "‹screen-MSG-VIEW›",
   "‹layer.station›",
@@ -776,6 +782,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-COMPOSE": [
+  "‹brand›",
   "MSG-COMPOSE",
   "‹screen-MSG-COMPOSE›",
   "‹layer.operate›",
@@ -787,6 +794,9 @@
   "AAM491",
   "12:00:00Z",
   "‹compose-title›",
+  "@title ‹keys.compose.send.help›",
+  "‹keys.compose.send.label›",
+  "Ctrl+Enter",
   "‹compose-to-label›",
   "‹compose-subject-label›",
   "‹compose-text-label›",
@@ -875,6 +885,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-COMPOSE": [
+  "‹brand›",
   "MSG-COMPOSE",
   "‹screen-MSG-COMPOSE›",
   "‹layer.station›",
@@ -886,6 +897,9 @@
   "AAM491",
   "12:00:00Z",
   "‹compose-title›",
+  "@title ‹keys.compose.send.help›",
+  "‹keys.compose.send.label›",
+  "Ctrl+Enter",
   "‹compose-to-label›",
   "‹compose-subject-label›",
   "‹compose-text-label›",
@@ -982,6 +996,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate NET": [
+  "‹brand›",
   "NET",
   "‹screen-NET›",
   "‹layer.operate›",
@@ -1062,6 +1077,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station NET": [
+  "‹brand›",
   "NET",
   "‹screen-NET›",
   "‹layer.station›",
@@ -1150,6 +1166,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate DUTY": [
+  "‹brand›",
   "DUTY",
   "‹screen-DUTY›",
   "‹layer.operate›",
@@ -1215,6 +1232,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station DUTY": [
+  "‹brand›",
   "DUTY",
   "‹screen-DUTY›",
   "‹layer.station›",
@@ -1288,6 +1306,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MONTHLY": [
+  "‹brand›",
   "MONTHLY",
   "‹screen-MONTHLY›",
   "‹layer.operate›",
@@ -1344,6 +1363,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MONTHLY": [
+  "‹brand›",
   "MONTHLY",
   "‹screen-MONTHLY›",
   "‹layer.station›",
@@ -1408,6 +1428,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate CHAT": [
+  "‹brand›",
   "CHAT",
   "‹screen-CHAT›",
   "‹layer.operate›",
@@ -1470,6 +1491,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station CHAT": [
+  "‹brand›",
   "CHAT",
   "‹screen-CHAT›",
   "‹layer.station›",
@@ -1540,6 +1562,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-OUTBOX": [
+  "‹brand›",
   "MSG-OUTBOX",
   "‹screen-MSG-OUTBOX›",
   "‹layer.operate›",
@@ -1625,6 +1648,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-OUTBOX": [
+  "‹brand›",
   "MSG-OUTBOX",
   "‹screen-MSG-OUTBOX›",
   "‹layer.station›",
@@ -1718,6 +1742,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate STATION": [
+  "‹brand›",
   "STATION",
   "‹screen-STATION›",
   "‹layer.operate›",
@@ -1814,6 +1839,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station STATION": [
+  "‹brand›",
   "STATION",
   "‹screen-STATION›",
   "‹layer.station›",
@@ -1918,6 +1944,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-PENDING": [
+  "‹brand›",
   "MSG-PENDING",
   "‹screen-MSG-PENDING›",
   "‹layer.operate›",
@@ -2028,6 +2055,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-PENDING": [
+  "‹brand›",
   "MSG-PENDING",
   "‹screen-MSG-PENDING›",
   "‹layer.station›",
@@ -2146,6 +2174,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-SEARCH": [
+  "‹brand›",
   "MSG-SEARCH",
   "‹screen-MSG-SEARCH›",
   "‹layer.operate›",
@@ -2228,6 +2257,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-SEARCH": [
+  "‹brand›",
   "MSG-SEARCH",
   "‹screen-MSG-SEARCH›",
   "‹layer.station›",
@@ -2318,6 +2348,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-ACTIVITY": [
+  "‹brand›",
   "MSG-ACTIVITY",
   "‹screen-MSG-ACTIVITY›",
   "‹layer.operate›",
@@ -2385,6 +2416,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-ACTIVITY": [
+  "‹brand›",
   "MSG-ACTIVITY",
   "‹screen-MSG-ACTIVITY›",
   "‹layer.station›",
@@ -2460,6 +2492,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate MSG-REPORTS": [
+  "‹brand›",
   "MSG-REPORTS",
   "‹screen-MSG-REPORTS›",
   "‹layer.operate›",
@@ -2528,6 +2561,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station MSG-REPORTS": [
+  "‹brand›",
   "MSG-REPORTS",
   "‹screen-MSG-REPORTS›",
   "‹layer.station›",
@@ -2604,6 +2638,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate BBS-SETUP": [
+  "‹brand›",
   "BBS-SETUP",
   "‹screen-BBS-SETUP›",
   "‹layer.operate›",
@@ -2704,6 +2739,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station BBS-SETUP": [
+  "‹brand›",
   "BBS-SETUP",
   "‹screen-BBS-SETUP›",
   "‹layer.station›",
@@ -2812,6 +2848,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate BBS-GUARD": [
+  "‹brand›",
   "BBS-GUARD",
   "‹screen-BBS-GUARD›",
   "‹layer.operate›",
@@ -2882,6 +2919,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station BBS-GUARD": [
+  "‹brand›",
   "BBS-GUARD",
   "‹screen-BBS-GUARD›",
   "‹layer.station›",
@@ -2960,6 +2998,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate BBS-ROUTES": [
+  "‹brand›",
   "BBS-ROUTES",
   "‹screen-BBS-ROUTES›",
   "‹layer.operate›",
@@ -3053,6 +3092,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station BBS-ROUTES": [
+  "‹brand›",
   "BBS-ROUTES",
   "‹screen-BBS-ROUTES›",
   "‹layer.station›",
@@ -3154,6 +3194,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate TUNER": [
+  "‹brand›",
   "TUNER",
   "‹screen-TUNER›",
   "‹layer.operate›",
@@ -3231,6 +3272,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station TUNER": [
+  "‹brand›",
   "TUNER",
   "‹screen-TUNER›",
   "‹layer.station›",
@@ -3316,6 +3358,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate RESENDS": [
+  "‹brand›",
   "RESENDS",
   "‹screen-RESENDS›",
   "‹layer.operate›",
@@ -3391,6 +3434,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station RESENDS": [
+  "‹brand›",
   "RESENDS",
   "‹screen-RESENDS›",
   "‹layer.station›",
@@ -3474,6 +3518,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate TRAINING": [
+  "‹brand›",
   "TRAINING",
   "‹screen-TRAINING›",
   "‹layer.operate›",
@@ -3542,6 +3587,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station TRAINING": [
+  "‹brand›",
   "TRAINING",
   "‹screen-TRAINING›",
   "‹layer.station›",
@@ -3618,6 +3664,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate CALLS": [
+  "‹brand›",
   "CALLS",
   "‹screen-CALLS›",
   "‹layer.operate›",
@@ -3731,6 +3778,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station CALLS": [
+  "‹brand›",
   "CALLS",
   "‹screen-CALLS›",
   "‹layer.station›",
@@ -3852,6 +3900,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate HEARD": [
+  "‹brand›",
   "HEARD",
   "‹screen-HEARD›",
   "‹layer.operate›",
@@ -3970,6 +4019,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station HEARD": [
+  "‹brand›",
   "HEARD",
   "‹screen-HEARD›",
   "‹layer.station›",
@@ -4096,6 +4146,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate RADIO": [
+  "‹brand›",
   "RADIO",
   "‹screen-RADIO›",
   "‹layer.operate›",
@@ -4226,6 +4277,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station RADIO": [
+  "‹brand›",
   "RADIO",
   "‹screen-RADIO›",
   "‹layer.station›",
@@ -4364,6 +4416,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate HEALTH": [
+  "‹brand›",
   "HEALTH",
   "‹screen-HEALTH›",
   "‹layer.operate›",
@@ -4472,6 +4525,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station HEALTH": [
+  "‹brand›",
   "HEALTH",
   "‹screen-HEALTH›",
   "‹layer.station›",
@@ -4588,6 +4642,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate CAPTURES": [
+  "‹brand›",
   "CAPTURES",
   "‹screen-CAPTURES›",
   "‹layer.operate›",
@@ -4708,6 +4763,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station CAPTURES": [
+  "‹brand›",
   "CAPTURES",
   "‹screen-CAPTURES›",
   "‹layer.station›",
@@ -4836,6 +4892,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate RX-LOG": [
+  "‹brand›",
   "RX-LOG",
   "‹screen-RX-LOG›",
   "‹layer.operate›",
@@ -4986,6 +5043,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station RX-LOG": [
+  "‹brand›",
   "RX-LOG",
   "‹screen-RX-LOG›",
   "‹layer.station›",
@@ -5144,6 +5202,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate DETAILS": [
+  "‹brand›",
   "DETAILS",
   "‹screen-DETAILS›",
   "‹layer.operate›",
@@ -5267,6 +5326,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station DETAILS": [
+  "‹brand›",
   "DETAILS",
   "‹screen-DETAILS›",
   "‹layer.station›",
@@ -5404,6 +5464,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate SETTINGS": [
+  "‹brand›",
   "SETTINGS",
   "‹screen-SETTINGS›",
   "‹layer.operate›",
@@ -5585,6 +5646,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station SETTINGS": [
+  "‹brand›",
   "SETTINGS",
   "‹screen-SETTINGS›",
   "‹layer.station›",
@@ -5774,6 +5836,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate SCHEDULE": [
+  "‹brand›",
   "SCHEDULE",
   "‹screen-SCHEDULE›",
   "‹layer.operate›",
@@ -5866,6 +5929,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station SCHEDULE": [
+  "‹brand›",
   "SCHEDULE",
   "‹screen-SCHEDULE›",
   "‹layer.station›",
@@ -5966,6 +6030,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate CHANNELS": [
+  "‹brand›",
   "CHANNELS",
   "‹screen-CHANNELS›",
   "‹layer.operate›",
@@ -6079,6 +6144,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station CHANNELS": [
+  "‹brand›",
   "CHANNELS",
   "‹screen-CHANNELS›",
   "‹layer.station›",
@@ -6200,6 +6266,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate BOOK": [
+  "‹brand›",
   "BOOK",
   "‹screen-BOOK›",
   "‹layer.operate›",
@@ -6313,6 +6380,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station BOOK": [
+  "‹brand›",
   "BOOK",
   "‹screen-BOOK›",
   "‹layer.station›",
@@ -6434,6 +6502,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate STEPS": [
+  "‹brand›",
   "STEPS",
   "‹screen-STEPS›",
   "‹layer.operate›",
@@ -6527,6 +6596,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station STEPS": [
+  "‹brand›",
   "STEPS",
   "‹screen-STEPS›",
   "‹layer.station›",
@@ -6628,6 +6698,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate FORMS": [
+  "‹brand›",
   "FORMS",
   "‹screen-FORMS›",
   "‹layer.operate›",
@@ -6721,6 +6792,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station FORMS": [
+  "‹brand›",
   "FORMS",
   "‹screen-FORMS›",
   "‹layer.station›",
@@ -6822,6 +6894,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate FORM-EDIT": [
+  "‹brand›",
   "FORM-EDIT",
   "‹screen-FORM-EDIT›",
   "‹layer.operate›",
@@ -6876,6 +6949,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station FORM-EDIT": [
+  "‹brand›",
   "FORM-EDIT",
   "‹screen-FORM-EDIT›",
   "‹layer.station›",
@@ -6938,6 +7012,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate KEYS": [
+  "‹brand›",
   "KEYS",
   "‹screen-KEYS›",
   "‹layer.operate›",
@@ -7039,6 +7114,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station KEYS": [
+  "‹brand›",
   "KEYS",
   "‹screen-KEYS›",
   "‹layer.station›",
@@ -7148,6 +7224,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate HELP": [
+  "‹brand›",
   "HELP",
   "‹screen-HELP›",
   "‹layer.operate›",
@@ -7261,6 +7338,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station HELP": [
+  "‹brand›",
   "HELP",
   "‹screen-HELP›",
   "‹layer.station›",
@@ -7428,6 +7506,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate NO-DATA": [
+  "‹brand›",
   "NO-DATA",
   "‹screen-NO-DATA›",
   "‹layer.operate›",
@@ -7483,6 +7562,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station NO-DATA": [
+  "‹brand›",
   "NO-DATA",
   "‹screen-NO-DATA›",
   "‹layer.station›",
@@ -7546,6 +7626,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "operate guide": [
+  "‹brand›",
   "guide",
   "‹screen-guide›",
   "‹layer.operate›",
@@ -7617,6 +7698,7 @@
   "‹keys.fkeys.theme.label›"
  ],
  "station guide": [
+  "‹brand›",
   "guide",
   "‹screen-guide›",
   "‹layer.station›",

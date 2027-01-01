@@ -190,6 +190,7 @@
     "band.no-data": "NO DATA: {why}. What the radio screens show is not the store. Click for more.",
     "band.training": "Practice traffic (TRAINING): what you do here does not go on the air. The real station can still transmit by itself.",
     "band.training-silent": "Practice traffic (TRAINING): what you do here does not go on the air. The real station is in radio silence (EMCON).",
+    "brand": "mARScom",
     "check.decode-bytes-note": "The core does not know the sender. The screen shows every byte. \\xNN is a byte that is not text. \\t is a tab. \\r is a carriage return. \\\\ is a backslash.",
     "check.decode-source": "MODEM",
     "check.decoded": "decoded",

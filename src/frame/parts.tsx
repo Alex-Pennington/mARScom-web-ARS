@@ -73,6 +73,12 @@ export function TitleBar() {
   const keysHover = useHelp(t('head-keys.help'));
   return (
     <header className={css.title} data-testid="title-bar">
+      {/* The brand mark: the mast and the product's name. A look shows it (the slate theme) or leaves it out. */}
+      <svg className={css.brandMark} data-testid="brand-mark" aria-hidden="true" viewBox="0 0 40 40">
+        <circle cx="20" cy="15" r="3.5" />
+        <path d="m17 20-5 17m11-17 5 17M14 31h12l-9-7h6l-9 7M12 7a11 11 0 0 0 0 16M28 7a11 11 0 0 1 0 16M7 2a18 18 0 0 0 0 26M33 2a18 18 0 0 1 0 26" />
+      </svg>
+      <span className={css.brand} data-testid="brand" {...tt('brand')} />
       {layoutOf('title-bar').map((n) => (n === 'screen-id' ? <span key={n} className={css.screenIdQuiet} data-testid="screen-id">{def.id}</span>
         // screen-name: the plain name, the label without its code in parentheses, drawn bright and bold (PLAN.md, Task 5.8, choice A).
         : <span key={n} data-testid="screen-label" className={css.screenNameLead}>{plainName(def.label)}</span>))}

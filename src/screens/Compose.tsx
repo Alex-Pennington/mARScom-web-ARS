@@ -1023,6 +1023,10 @@ export function Compose() {
       )}
       {loadError && <p data-testid="compose-error" className={css.errorText} {...tt('compose-error', { error: loadError })} />}
       {blind && <p className={css.errorText} data-testid="blind-note">{blindNote()}</p>}
+      {/* Send, as a button: the same action as its key (the question still asks; only the keyboard's y answers it). */}
+      <button type="button" data-testid="compose-send-button" className={css.sendButton} disabled={questionOpen || leaving} onClick={send} title={COMPOSE_KEYS.send.help}>
+        {COMPOSE_KEYS.send.label} <kbd>{COMPOSE_KEYS.send.show ?? COMPOSE_KEYS.send.key}</kbd>
+      </button>
       <div data-testid="compose-form" className={css.form}>
         {layoutOf('compose-fields').map((id) => <Fragment key={id}>{formParts[id]}</Fragment>)}
       </div>

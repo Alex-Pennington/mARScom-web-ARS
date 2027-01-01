@@ -1210,3 +1210,76 @@ select.input option {
 :root[data-theme='slate'] .chipOn {
   border-color: var(--amber);
 }
+
+/* The brand mark and Compose's Send button are drawn by the slate theme only: the other themes
+   keep the frame as it was. */
+.brand,
+.brandMark,
+.sendButton {
+  display: none;
+}
+
+:root[data-theme='slate'] .brandMark {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.7em;
+  height: 1.7em;
+  color: var(--amber);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme='slate'] .brandMark circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+:root[data-theme='slate'] .brand {
+  display: inline;
+  font-family: 'Barlow', var(--font);
+  font-weight: 700;
+  font-size: 1.45em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--bright);
+  padding-right: 1.4ch;
+  margin-right: 0.4ch;
+  border-right: 1px solid var(--line);
+}
+
+/* The tutorials' primary button: amber, dark letters, a lit top edge and a darker foot. */
+:root[data-theme='slate'] .sendButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2ch;
+  float: right;
+  margin: 0 0 0.6em 2ch;
+  padding: 0.45em 2.4ch;
+  background: var(--amber);
+  color: var(--sel-fg);
+  border: 0;
+  border-radius: 9px;
+  box-shadow: inset 0 1px color-mix(in srgb, var(--amber) 55%, white), 0 2px color-mix(in srgb, var(--amber) 62%, black);
+  font-family: 'Barlow', var(--font);
+  font-weight: 700;
+  font-size: 1.25em;
+  cursor: pointer;
+}
+
+:root[data-theme='slate'] .sendButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:root[data-theme='slate'] .sendButton kbd {
+  font-family: var(--mono);
+  font-size: 0.65em;
+  font-weight: 700;
+  padding: 0.1em 0.7ch;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 80%, white);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--amber) 70%, black);
+}
