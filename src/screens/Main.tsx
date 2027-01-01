@@ -191,7 +191,9 @@ export function Main() {
   // Stations you can hear: the picked one (by address), and the Call box with its optional short text (AMD).
   // Call asks BOOK l's own question (settings/Book.tsx aleCallSpec, then the Confirmer): the button and Enter
   // only open it, and only the keyboard y places the call.
-  const contacts = contactRows(hd);
+  // The ham Start (the Operate layer) lists only stations heard: a favourite not heard yet is not one "you can hear".
+  // The station's own Start keeps it, last with -, as gale-term does.
+  const contacts = contactRows(hd).filter((c) => state.layer !== 'operate' || c.last !== null);
   const [stationId, setStationId] = useState<string | null>(null);
   const [callBox, setCallBox] = useState<{ to: string; service: string; channel: string; lqa: boolean; text: string } | null>(null);
   // After a y, no second call is asked before ale_calls has been read again.

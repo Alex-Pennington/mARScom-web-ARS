@@ -228,6 +228,15 @@ describe('Start: call a station you can hear, with a short text', () => {
     expect(screen.queryByTestId('ham-stations')).toBeNull();
   });
 
+  it('the ham Start lists only stations heard: a favourite not heard yet is left out, and stays on the station\'s own Start', async () => {
+    await start();
+    const rows = () => screen.getAllByTestId('contact').map((r) => r.textContent ?? '');
+    expect(rows().some((r) => r.includes('AAM499'))).toBe(false);
+    expect(screen.getByTestId('main-contacts').textContent).not.toContain(t('ham-stations.not-heard'));
+    fireEvent.keyDown(window, { key: 'F8' });
+    await waitFor(() => expect(screen.getByTestId('main-contacts').textContent).toContain('AAM499'));
+  });
+
   it('what the operator needs to transmit safely stays on show: radio silence, the transmit state, a call coming in', async () => {
     const core = new StubCore();
     core.emcon = true;

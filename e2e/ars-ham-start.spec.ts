@@ -57,6 +57,6 @@ test('pick a station, Call with a short text: the question shows the text; a cli
   expect(await stubCalls(page, 'ale_call_confirm')).toBe(0);
   await page.keyboard.press('n');
   await expect(q).toHaveCount(0);
-  expect(await stubCalls(page, 'ale_call_cancel')).toBe(1);
+  await expect.poll(() => stubCalls(page, 'ale_call_cancel')).toBe(1); // the cancel goes as the question closes
   expect(await stubCalls(page, 'ale_call_confirm')).toBe(0);
 });
