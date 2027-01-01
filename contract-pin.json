@@ -1,9 +1,11 @@
 {
-  "candidate": 12,
+  "candidate": 13,
+  "tested": false,
+  "note": "Candidate 13 has no test result yet. If it fails, the pin returns to candidate 12 (index 495d6b6b2aac39693c8adc2c61086a4046cfc9fc).",
   "tag": null,
   "index": {
     "repo": "Alex-Pennington/mARScom",
-    "commit": "495d6b6b2aac39693c8adc2c61086a4046cfc9fc"
+    "commit": "3ba011c0b80349999876d8ac8a965bcd5c0b1e07"
   },
   "contracts": {
     "repo": "Alex-Pennington/mARScom-contracts",
@@ -12,10 +14,10 @@
   },
   "apps": {
     "repo": "Alex-Pennington/mARScom-apps",
-    "commit": "2f736c919c316416ea444131758dded96be08850"
+    "commit": "97694d325dc38e0a39f3555e7667eb41755f9560"
   },
   "web": {
     "repo": "Alex-Pennington/mARScom-web",
-    "commit": "ea68ebd6abc346cdaca9f2ee0f917460a0282edc"
+    "commit": "232565e9250b303d8c341c697c8feeaef0577d2d"
   }
 }

@@ -43,7 +43,7 @@ function guideDiffers(listPath, copyDir) {
 /** Compare this checkout (root) with the pin. Returns the warnings and the notes, as text. */
 export function check(root, contractsDir) {
   const pin = JSON.parse(readFileSync(join(root, 'contract-pin.json'), 'utf8'));
-  const name = `candidate ${pin.candidate}${pin.tag ? ` (${pin.tag})` : ''}, mARScom-contracts ${pin.contracts.commit.slice(0, 7)}`;
+  const name = `candidate ${pin.candidate}${pin.tag ? ` (${pin.tag})` : ''}${pin.tested === false ? ', not yet tested' : ''}, mARScom-contracts ${pin.contracts.commit.slice(0, 7)}`;
   const warnings = [];
   const notes = [];
 

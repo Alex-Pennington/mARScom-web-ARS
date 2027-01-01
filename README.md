@@ -21,16 +21,16 @@ The browser kiosk is the operator interface. React renders the screens, TypeScri
 
 ## The version to build against
 
-This front end builds against one tested version of the mARScom suite. [contract-pin.json](contract-pin.json) names it.
+This front end builds against one version of the mARScom suite. [contract-pin.json](contract-pin.json) names it.
 
 | | Repository | Commit |
 | --- | --- | --- |
-| Suite version | [mARScom](https://github.com/Alex-Pennington/mARScom/tree/495d6b6b2aac39693c8adc2c61086a4046cfc9fc), candidate 12 | `495d6b6b2aac39693c8adc2c61086a4046cfc9fc` |
+| Suite version | [mARScom](https://github.com/Alex-Pennington/mARScom/tree/3ba011c0b80349999876d8ac8a965bcd5c0b1e07), candidate 13 | `3ba011c0b80349999876d8ac8a965bcd5c0b1e07` |
 | Contract | [mARScom-contracts](https://github.com/Alex-Pennington/mARScom-contracts/tree/839d7be813326afcd843313451bbc2e283789def) | `839d7be813326afcd843313451bbc2e283789def` |
-| Station programs | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps/tree/2f736c919c316416ea444131758dded96be08850) | `2f736c919c316416ea444131758dded96be08850` |
-| MARS front end | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web/tree/ea68ebd6abc346cdaca9f2ee0f917460a0282edc) | `ea68ebd6abc346cdaca9f2ee0f917460a0282edc` |
+| Station programs | [mARScom-apps](https://github.com/Alex-Pennington/mARScom-apps/tree/97694d325dc38e0a39f3555e7667eb41755f9560) | `97694d325dc38e0a39f3555e7667eb41755f9560` |
+| MARS front end | [mARScom-web](https://github.com/Alex-Pennington/mARScom-web/tree/232565e9250b303d8c341c697c8feeaef0577d2d) | `232565e9250b303d8c341c697c8feeaef0577d2d` |
 
-Candidate 12 is the version that the [roadmap](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md) lists as tested. The index repository has no release tag for it yet, so go by the commit. The commits of the other programs are in station-pins.txt at the index commit.
+Candidate 13 has no test result yet. It is on the index branch suite/pins-c13-0101, and contract-pin.json marks it `"tested": false`. If its test fails, the pin returns to candidate 12 (index `495d6b6b2aac39693c8adc2c61086a4046cfc9fc`), the version that the [roadmap](https://github.com/Alex-Pennington/mARScom/blob/main/ROADMAP.md) lists as tested. Both candidates pin the same contract commit. The index repository has no release tag yet, so go by the commit. The commits of the other programs are in station-pins.txt at the index commit.
 
 The contract is the interface between a front end and the station. It does not change under a front end: the screens here may differ from mARScom-web as much as they need to, and the contract stays the same. Check out mARScom-contracts at the commit above, beside this checkout, and run
 
@@ -38,13 +38,13 @@ The contract is the interface between a front end and the station. It does not c
 npm run contract-pin:check -- ../mARScom-contracts
 ```
 
-The check warns when src/core/core-api.json is not the pinned file, when the contracts checkout is at another commit, and when the guide pages here differ from the guide hashes of the contract. `npm run build` runs the same check and only warns. Add `--strict` to make a warning an error. To move to a later tested version, change contract-pin.json and this table in one commit, run the sync scripts below, and repeat the checks.
+The check warns when src/core/core-api.json is not the pinned file, when the contracts checkout is at another commit, and when the guide pages here differ from the guide hashes of the contract. `npm run build` runs the same check and only warns. Add `--strict` to make a warning an error. To move to a later version, change contract-pin.json and this table in one commit, run the sync scripts below, and repeat the checks.
 
 State at this pin, checked 2027-01-01:
 
 - The operator API (src/core/core-api.json) is the pinned file. `npm run core-api:check` passes against the pinned contract.
-- The guide pages do not match. 36 of 47 pages in src/core/core-guide, and 36 of 47 in its ste directory, differ from the pinned guide hashes. They are the help text from candidate 11, where this repository left mARScom-web. `npm run core-guide:check -- ../mARScom-apps` fails against the pinned mARScom-apps for the same reason. The check warns about this until the pages are brought up with core-guide:sync.
-- src/confirm lacks two fixes that mARScom-web has at candidate 12 (the typed check takes a value with lower-case letters, and a refusal is shown whole). They are screen behaviour, not part of the contract.
+- The guide pages do not match. 36 of 47 pages in src/core/core-guide, and 36 of 47 in its ste directory, differ from the pinned guide hashes. They are the help text from candidate 11, where this repository left mARScom-web. The contract commit, and so its guide hashes, is the same in candidates 12 and 13. `npm run core-guide:check -- ../mARScom-apps` fails against the pinned mARScom-apps for the same reason. The check warns about this until the pages are brought up with core-guide:sync.
+- src/confirm lacks two fixes that mARScom-web has had since candidate 12 (the typed check takes a value with lower-case letters, and a refusal is shown whole). They are screen behaviour, not part of the contract.
 
 ## Local development
 
