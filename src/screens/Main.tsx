@@ -223,6 +223,9 @@ export function Main() {
   };
   const askCall = () => {
     if (!callBox) return;
+    // A text of spaces only is no text, and it is not a call with no text either: the operator typed something.
+    // It is refused here, before anything is prepared, and the box stays open.
+    if (callBox.text !== '' && callBox.text.trim() === '') return say(t('main-call-box.spaces-only'), true);
     // The question's own line names no channel as the operator's pick: Start picks none. The core's summary names
     // the channel, and a call where the station was last heard says so.
     const spec = aleCallSpec({ name: callBox.to, kind: 'station', call: callBox.to, ri: '', ale: callBox.to, members: '', note: '', service: callBox.service },
