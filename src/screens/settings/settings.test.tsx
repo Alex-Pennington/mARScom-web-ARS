@@ -19,6 +19,7 @@ import { SCREENS } from '../../screens';
 import { forgetRemembered } from '../msg/MsgList';
 import { askAleFollowOnReplies, askAleAnswers, aleAnswersOnLines, askEmcon, emconOffLines, emconOnLines, askBookPut, askChannelPut, askChannelsReload, askCipherInstall, askReset, askCipherRemove, askIdentitySet, askKeyImport, askKeyOpen, askKeyZeroize, askSchedPut, askServices, askSet, callsOf, type Entry } from './acts';
 import { forgetCallPrompt } from './Identity';
+import { judgeTyping } from '../../confirm/protected';
 import { keyingLines } from '../Station';
 import { servicesOf } from '../../core/services';
 import { availability, failText, hostWhy, rangeText, settingOf, settingsOf, valueProblem, valueText, type Setting } from './rows';
@@ -112,7 +113,7 @@ describe('rows.ts: settings_list rows as gale-web reads them', () => {
     for (const group of ['Paths', 'Ports', 'Link', 'Programs']) expect(settingOf({ key: 'anything', group, label: 'X', class: 'operator', gate: 'none' })!.locked, group).toBe(true);
     // Each service's host override (--SERVICE-own-address, --SERVICE-words) is host plumbing too.
     for (const key of ['alpha-own-address', 'bravo-words']) expect(settingOf({ key, label: 'X', class: 'operator', gate: 'none' })!.locked, key).toBe(true);
-    for (const key of ['tx-mode', 'ptt-line', 'cat-ptt', 'station', 'expire-h', 'parts-hold-h', 'ptt_line', 'expire_h']) {
+    for (const key of ['tx-mode', 'ptt-line', 'station', 'expire-h', 'parts-hold-h', 'ptt_line', 'expire_h']) {
       expect(settingOf({ key, label: 'X', class: 'operator', gate: 'none' })!.gate, key).toBe('confirm');
       expect(settingOf({ key, label: 'X', class: 'operator', gate: 'traffic' })!.gate, key).toBe('traffic');
     }
@@ -194,16 +195,36 @@ describe('acts.ts: each change by its gate', () => {
   it("a gated change sent without confirm: the core's confirm_needed and warning are said, and nothing is set", async () => {
     const core = new StubCore();
     const api = makeApi(new StubTransport(core, 0));
-    const s = (await rowsOf(core)).find((r) => r.key === 'cat-ptt')!;
+    const s = (await rowsOf(core)).find((r) => r.key === 'station')!;
     expect(s.gate).toBe('confirm');
-    expect(s.warning).toMatch(/kill switch/);
+    expect(s.warning).toMatch(/its own message store/);
     // As a careless gale-web would send it: the core still asks.
     const { asked, ask } = asker();
-    askSet(ask, api, { ...s, gate: 'none' }, 'yes', () => {}, () => {});
+    askSet(ask, api, { ...s, gate: 'none' }, 'AAM492', () => {}, () => {});
     // The act alone: the question's own check would stop it first (the row's gate differs).
-    expect(await yes(asked[0])).toEqual({ checked: t('act.set.gate-changed', { label: 'Key by CAT command' }) });
-    expect(await withYes(() => asked[0].act!())).toEqual({ text: t('act.set.yes-first', { warning: "CAT keying goes over the CAT line: a kill switch on the PTT line won't stop it." }), error: true });
-    expect(core.settings.op.value('cat-ptt')).toBe('no');
+    expect(await yes(asked[0])).toEqual({ checked: t('act.set.gate-changed', { label: 'Station call' }) });
+    expect(await withYes(() => asked[0].act!())).toEqual({ text: t('act.set.yes-first', { warning: s.warning }), error: true });
+    expect(core.settings.op.value('station')).toBe('AAM491');
+  });
+  // The typed check keeps each letter in upper case: a value with small letters must still pass it.
+  it('a typed value with small letters passes the typed check: modem mode, channel, book entry, key indicator', async () => {
+    const api = makeApi(new StubTransport(new StubCore(), 0));
+    const { asked, ask } = asker();
+    const mode = (await rowsOf(new StubCore())).find((r) => r.key === 'tx-mode')!;
+    askSet(ask, api, mode, '600s', () => {}, () => {});
+    askChannelPut(ask, api, { name: 'prac-9', label: '', use: '', service: 'mars' }, null, () => {});
+    const e: Entry = { name: 'base-a', kind: 'station', call: 'AAM492', ri: '', ale: '', members: '', note: '', service: 'amateur' };
+    askBookPut(ask, api, e, { service: 'mars' }, (s) => s, () => {});
+    askKeyZeroize(ask, api, 'ind-a', () => {});
+    expect(asked.map((q) => q.typed)).toEqual(['600s', 'prac-9', 'base-a', 'ind-a']);
+    for (const q of asked) {
+      let buffer = '';
+      for (const key of q.typed!) {
+        const r = judgeTyping({ key, isTrusted: true } as KeyboardEvent, buffer, q.typed!);
+        buffer = r.kind === 'typing' ? r.buffer : buffer;
+      }
+      expect(judgeTyping({ key: 'Enter', isTrusted: true } as KeyboardEvent, buffer, q.typed!).kind, q.typed).toBe('done');
+    }
   });
   it('the least gates hold over the core: expire-h (gate none in the core) is typed and sent with confirm', async () => {
     const core = new StubCore();
@@ -261,12 +282,14 @@ describe('acts.ts: each change by its gate', () => {
     expect((await withYes(() => api.settings_set({ key: 'service-calls', value: 'X' }))).error).toBe('service-calls is set with identity_set');
     expect((await withYes(() => api.settings_set({ key: 'not-a-key', value: '1' }))).error).toBe('key: no setting not-a-key (settings_list)');
   });
-  it("the rows as the core has them: ptt-line, cat-ptt, services, engineering-readouts, and the action rows; tx-world and world have retired", async () => {
+  it("the rows as the core has them: ptt-line, services, engineering-readouts, and the action rows; cat-ptt, tx-world and world have retired", async () => {
     const rows = await rowsOf(new StubCore());
     const by = (k: string) => rows.find((r) => r.key === k)!;
     expect(by('ptt-line')).toMatchObject({ group: 'Keying', choices: ['RTS', 'DTR'], gate: 'confirm', applies: 'now', value: '' });
     expect(by('ptt-line').help).toMatch(/S1001 in the SCU-17/);
-    expect(by('cat-ptt')).toMatchObject({ group: 'Keying', type: 'bool', value: 'no', gate: 'confirm' });
+    expect(by('cat-ptt')).toBeUndefined();
+    // An older core's row is not drawn.
+    expect(settingsOf({ ok: true, settings: [{ key: 'cat-ptt', label: 'X', class: 'operator', gate: 'confirm' }] })).toEqual([]);
     expect(by('services')).toMatchObject({ group: 'Services', type: 'list', gate: 'none', applies: 'now', value: 'mars', choices: ['mars', 'amateur'] });
     expect(rows.find((r) => r.key === 'tx-world')).toBeUndefined();
     expect(rows.find((r) => r.key === 'world')).toBeUndefined();
@@ -302,7 +325,6 @@ describe('acts.ts: each change by its gate', () => {
     // No "Transmits in" line: a send carries its own service (roadmap #18).
     expect(ls).toEqual([
       { key: 'ptt_line', label: t('keying-label.ptt-line'), value: t('keying-value.ptt-unset') },
-      { key: 'cat_ptt', label: t('keying-label.cat-ptt'), value: t('keying-yn.no') },
       { key: 'engineering_readouts', label: t('keying-label.readouts'), value: t('keying-yn.no') },
       { key: 'station', label: t('keying-label.station'), value: 'AAM491' },
       { key: 'updated_at', label: t('keying-label.written'), value: expect.any(String) },
@@ -328,7 +350,7 @@ describe('acts.ts: each change by its gate', () => {
     expect(Object.keys(ch.record as Record<string, unknown>).sort()).toEqual(['count', 'loaded_at', 'refused', 'state']);
     expect(JSON.stringify(ch)).not.toMatch(STUB_FREQ);
     const book = await api.book_list();
-    expect(Object.keys((book.entries as Record<string, unknown>[])[0]).sort()).toEqual(['ale', 'call', 'kind', 'members', 'name', 'note', 'ri', 'service', 'source', 'world']);
+    expect(Object.keys((book.entries as Record<string, unknown>[])[0]).sort()).toEqual(['ale', 'call', 'kind', 'members', 'messages', 'name', 'note', 'ri', 'service', 'source', 'world']);
     // The replies: sched_put gives the saved schedule; book_put, the removes: ok alone; channel_put: its label entry, no frequency, no mode (34bf6ef).
     const put = await api.sched_put({ name: 'x net', days: 'tue,thu', time: '1900', channel: 'prac-a' });
     expect(put).toMatchObject({ ok: true, schedules: [{ name: 'X NET', days: 'TUE,THU', minutes: 60, channel: 'PRAC-A' }] });
@@ -385,6 +407,11 @@ describe('acts.ts: each change by its gate', () => {
     const svc = servicesOf(await api.services_list());
     const name = (k: string) => svc.find((x) => x.service === k)?.name ?? k;
     expect(entryOf({ name: 'x', call: 'bad call!', service: 'mars' }, svc)).toBe(t('book-problem.call', { call: 'BAD CALL!' }));
+    // A new call is one that messages take; a shorter one needs an ALE address, or is the entry's own already.
+    for (const call of ['AB', '1234', '-AB', 'ALL']) expect(entryOf({ name: 'x', call, service: 'mars' }, svc)).toBe(t('book-problem.call-messages', { call }));
+    expect(typeof entryOf({ name: 'x', call: 'AB', ale: 'AB', service: 'mars' }, svc)).toBe('object');
+    expect(typeof entryOf({ name: 'x', call: 'AB', service: 'mars' }, svc, 'AB')).toBe('object');
+    expect(entryRows({ ok: true, entries: [{ name: 'Q', call: 'AB', messages: false }, { name: 'R', call: 'ABC' }] }).map((r) => r.messages)).toEqual([false, true]);
     expect(entryOf({ name: 'x', kind: 'collective', service: 'mars' }, svc)).toBe(t('book-problem.members-none'));
     expect(entryOf({ name: 'x', call: 'AAM499', note: 'on 7345 kHz', service: 'mars' }, svc)).toBe(t('book-problem.note-freq'));
     const e = entryOf({ name: 'prac three', call: 'prac-3', ri: 'prac3', ale: 'prac3@', service: 'mars', note: '' }, svc) as Entry;
@@ -707,6 +734,36 @@ describe('the screens', () => {
     key('Delete');
     await waitFor(() => expect(screen.getByTestId('confirm').textContent).toMatch(/Remove the net PRACTICE NET/));
   });
+  it('BOOK: the list marks a call that no message can go to, and no other', async () => {
+    const core = new StubCore();
+    core.settings.book.push({ name: 'AA SHORT', kind: 'station', call: 'AB', ri: '', ale: 'AB', members: [], note: '', source: 'local', service: 'mars' });
+    setup({ screen: 'BOOK' }, core);
+    await waitFor(() => expect(body()).toContain(t('book-col.call-no-messages', { call: 'AB' })));
+    expect(body()).not.toContain(t('book-col.call-no-messages', { call: 'PRAC-NCS' }));
+    // The picked entry says why and what to do; another entry says nothing.
+    const why = t('book-not-messages', { name: 'AA SHORT', call: 'AB' });
+    for (let i = 0; i < 8 && !body().includes(why); i++) key('ArrowDown');
+    await waitFor(() => expect(screen.getByTestId('book-not-messages').textContent).toBe(why));
+    key('Enter'); // its edit keeps saying it
+    await waitFor(() => expect(screen.getByTestId('book-edit')).toBeTruthy());
+    expect(screen.getByTestId('book-not-messages').textContent).toBe(why);
+    key('Escape');
+    await waitFor(() => expect(screen.queryByTestId('book-edit')).toBeNull());
+    key('a'); // a new entry is not that one
+    await waitFor(() => expect(screen.getByTestId('book-edit')).toBeTruthy());
+    expect(screen.queryByTestId('book-not-messages')).toBeNull();
+  });
+
+  it('BOOK: the question on an entry whose call messages do not take says that none goes to it', async () => {
+    const core = new StubCore();
+    const api = makeApi(new StubTransport(core, 0));
+    const { asked, ask } = asker();
+    const e: Entry = { name: 'TWO', kind: 'station', call: 'AB', ri: '', ale: 'AB', members: '', note: '', service: 'mars' };
+    askBookPut(ask, api, e, null, () => 'MARS', () => {});
+    expect(lines(asked[0])).toContain(t('act.book.service-no-messages', { call: 'AB', service: 'MARS', was: '' }));
+    expect(lines(asked[0])).not.toContain(t('act.book.service', { service: 'MARS', was: '' }));
+  });
+
   it('BOOK: the entries in the core\'s fields; the add-heard row not in this core; Enter prefilled; t sends nothing', async () => {
     const { core } = setup({ screen: 'BOOK' });
     await waitFor(() => expect(screen.getByTestId('book-row-0').textContent).toMatch(/PRACTICE ALL.*collective.*PRACTICE NCS, PRACTICE TWO.*mars/));

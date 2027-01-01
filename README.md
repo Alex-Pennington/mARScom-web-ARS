@@ -1,5 +1,7 @@
 # mARScom Web ARS
 
+**Not tested under the station test protocol. Do not install it on a station.**
+
 The amateur radio edition of the [mARScom Web](https://github.com/Alex-Pennington/mARScom-web) operator screen. It is the same screen on the same contracts (core API, key tables, text tags and test ids), with a new default look, `slate`, in the style of the operator tutorials. The look is one entry in the sheet ([sheets/new/frame.json](sheets/new/frame.json), section `look`) and one block of [src/frame/frame.module.css](src/frame/frame.module.css). F12 still cycles to the amber, green and day themes, which are unchanged.
 
 | Start | New message | Received |
